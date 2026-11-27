@@ -2,6 +2,18 @@ console.clear();
 console.log("Create: 14/09/2026. By HiepDz");
 console.log("Update: 27/11/2026. By HiepDz");
 ////////////////////////////////////////////////////////////////////////////////////////////////////
+// Login
+document.querySelector("#login form").addEventListener("submit", function(e) {
+	e.preventDefault();
+	const user = document.getElementById("username").value.trim();
+	const pass = document.getElementById("password").value;
+	if (user === "hiepdz" && pass === "npi") {
+		document.getElementById("login").style.display = "none";
+	} else {
+		alert("Sai username hoặc password!");
+	}
+});
+////////////////////////////////////////////////////////////////////////////////////////////////////
 // Khai báo tên biến Element, trạng thái dữ liệu
 const btnImport = document.getElementsByClassName("btn-import");
 const dataImport = document.getElementsByClassName("data-import");

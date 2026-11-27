@@ -112,6 +112,73 @@
 				height: 100vh;
 				position: relative;
 			}
+			#login {
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100vw;
+				height: 100vh;
+				z-index: 99999999;
+				display: -ms-grid;
+				display: grid;
+				place-items: center;
+				background: rgba(0, 0, 0, 0.5);
+			}
+			#login form {
+				padding: 12px;
+				background: white;
+				border-radius: 12px;
+				display: -ms-grid;
+				display: grid;
+				-ms-grid-columns: 1fr;
+				grid-template-columns: repeat(1, 1fr);
+				grid-gap: 12px;
+			}
+			#login form input {
+				width: 200px;
+				height: 30px;
+				padding: 0 6px;
+				font-family: "Consolas", "Courier New", monospace;
+				font-size: var(--fz-lv-4);
+				color: var(--color-lv-2);
+				background: var(--bg-box);
+				border: 1px solid var(--bd-box);
+				border-radius: var(--bdrs-lv-4);
+			}
+			#login form input::-webkit-input-placeholder {
+				color: var(--color-placeholder);
+			}
+			#login form input::-moz-placeholder {
+				color: var(--color-placeholder);
+			}
+			#login form input:-ms-input-placeholder {
+				color: var(--color-placeholder);
+			}
+			#login form input::-ms-input-placeholder {
+				color: var(--color-placeholder);
+			}
+			#login form input::placeholder {
+				color: var(--color-placeholder);
+			}
+			#login form input:focus {
+				border-color: var(--color-placeholder);
+			}
+			#login form button {
+				padding: 12px;
+				--hs: var(--hue-saturation-purple);
+				color: hsl(var(--hs), 90%);
+				background: hsl(var(--hs), 55%);
+				border: 1px solid hsl(var(--hs), 45%);
+				border-radius: var(--bdrs-lv-4);
+			}
+			#login form button:hover {
+				border-color: hsl(var(--hs), 35%);
+			}
+			#login form button:active {
+				color: hsl(var(--hs), 95%);
+				background: hsl(var(--hs), 45%);
+				border-color: hsl(var(--hs), 35%);
+			}
 			.box .toolbar {
 				-ms-flex-negative: 0;
 					flex-shrink: 0;
@@ -526,6 +593,13 @@
 	</head>
 	<body>
 		<div class="box">
+			<div id="login">
+				<form action="">
+					<input type="text" id="username" placeholder="username" required>
+					<input type="password" id="password" placeholder="password" required>
+					<button type="submit">Login</button>
+				</form>
+			</div>
 			<div class="toolbar">
 				<button class="btn-import active">Import BOMs</button>
 				<button class="btn-import">Import CADs</button>
@@ -620,6 +694,18 @@
 			console.clear();
 			console.log("Create: 14/09/2026. By HiepDz");
 			console.log("Update: 27/11/2026. By HiepDz");
+			////////////////////////////////////////////////////////////////////////////////////////////////////
+			// Login
+			document.querySelector("#login form").addEventListener("submit", function(e) {
+				e.preventDefault();
+				const user = document.getElementById("username").value.trim();
+				const pass = document.getElementById("password").value;
+				if (user === "hiepdz" && pass === "npi") {
+					document.getElementById("login").style.display = "none";
+				} else {
+					alert("Sai username hoặc password!");
+				}
+			});
 			////////////////////////////////////////////////////////////////////////////////////////////////////
 			// Khai báo tên biến Element, trạng thái dữ liệu
 			const btnImport = document.getElementsByClassName("btn-import");
