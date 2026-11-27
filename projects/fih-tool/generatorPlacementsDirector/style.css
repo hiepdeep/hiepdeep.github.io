@@ -1,4 +1,19 @@
-::-webkit-scrollbar { width: 0; height: 0; }
+::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+::-webkit-scrollbar-track {
+	background: hsl(var(--hue-saturation-gray), 90%);
+	border-radius: 2px calc(var(--bdrs-lv-4) - 1px) calc(var(--bdrs-lv-4) - 1px) 2px;
+}
+::-webkit-scrollbar-thumb {
+	background: hsl(var(--hue-saturation-gray), 50%);
+	border-radius: 2px calc(var(--bdrs-lv-4) - 1px) calc(var(--bdrs-lv-4) - 1px) 2px;
+	cursor: pointer;
+	&:hover {
+		background: hsl(var(--hue-saturation-gray), 40%);
+	}
+}
 
 * {
 	font-family: "Courier New", sans-serif;
@@ -91,7 +106,7 @@ body {
 			&:hover {
 				border-color: hsl(var(--hs), 60%);
 			}
-			&:active, &:has(input[type="checkbox"]:checked) {
+			&.is-checked {
 				background: hsl(var(--hs), 55%);
 				border-color: hsl(var(--hs), 45%);
 				input[type="checkbox"] {
@@ -181,10 +196,10 @@ body {
 		#dataGenerator {
 			flex: 1;
 			display: none;
-			flex-direction: column;
-			gap: 12px;
 			&.active {
-				display: flex;
+				display: grid;
+				grid-template-columns: repeat(1, 1fr);
+				grid-gap: 12px;
 			}
 			.row-data {
 				height: calc((100vh - 55px - 12px - 12px - 12px - 55px) / 2);
@@ -193,7 +208,6 @@ body {
 				&.data-basic {
 					.control-customize {
 						flex-shrink: 0;
-						width: 800px;
 						display: flex;
 						flex-direction: column;
 						gap: 6px;

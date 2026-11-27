@@ -1,6 +1,6 @@
 console.clear();
 console.log("Create: 14/09/2026. By HiepDz");
-console.log("Update: 24/09/2026. By HiepDz");
+console.log("Update: 27/11/2026. By HiepDz");
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 // Khai báo tên biến Element, trạng thái dữ liệu
 const btnImport = document.getElementsByClassName("btn-import");
@@ -39,19 +39,37 @@ let selectStart = { x: 0, y: 0 };
 let selectEnd = { x: 0, y: 0 };
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 // Chuyển Tab
-for (let i = 0; i < btnImport.length; i++) {
-	btnImport[i].addEventListener("click", (e) => {
+Array.from(btnImport).forEach((btn, i) => {
+	btn.addEventListener("click", (e) => {
 		e.preventDefault();
-		for (let j = 0; j < btnImport.length; j++) {
-			btnImport[j].classList.remove("active");
+		Array.from(btnImport).forEach((b, j) => {
+			b.classList.remove("active");
 			dataImport[j].classList.remove("active");
-		}
+		});
 		btnExport.classList.remove("active");
 		dataExport.classList.remove("active");
-		btnImport[i].classList.add("active");
+		btn.classList.add("active");
 		dataImport[i].classList.add("active");
 	});
-}
+});
+////////////////////////////////////////////////////////////////////////////////////////////////////
+// checkbox
+(function () {
+	const labels = document.querySelectorAll('.label-checkbox');
+	function syncLabel(label) {
+		const checkbox = label.querySelector('input[type="checkbox"]');
+		if (!checkbox) return;
+		label.classList.toggle('is-checked', checkbox.checked);
+	}
+	labels.forEach(function (label) {
+		const checkbox = label.querySelector('input[type="checkbox"]');
+		if (!checkbox) return;
+		syncLabel(label);
+		checkbox.addEventListener('change', function () {
+			syncLabel(label);
+		});
+	});
+})();
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 // Hàm hỗ trợ render bảng HTML từ Mảng headers và Mảng rows
 function createHTMLTable(headers, rows) {
