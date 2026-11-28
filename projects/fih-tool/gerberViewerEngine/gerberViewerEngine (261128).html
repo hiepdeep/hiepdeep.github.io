@@ -90,6 +90,75 @@
 				height: 100vh;
 				position: relative;
 			}
+			.box #login {
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100vw;
+				height: 100vh;
+				z-index: 99999999;
+				display: -ms-grid;
+				display: grid;
+				place-items: center;
+				background: hsla(var(--hue-saturation-gray), 10%, 30%);
+				backdrop-filter: blur(2px);
+			}
+			.box #login form {
+				padding: 24px;
+				background: white;
+				border-radius: 12px;
+				display: -ms-grid;
+				display: grid;
+				-ms-grid-columns: 1fr;
+				grid-template-columns: repeat(1, 1fr);
+				justify-items: center;
+				grid-gap: 12px;
+			}
+			.box #login form input {
+				width: 300px;
+				padding: 12px 12px;
+				font-family: "Consolas", "Courier New", monospace;
+				font-size: var(--fz-lv-4);
+				color: var(--color-lv-2);
+				background: var(--bg-box);
+				border: 1px solid var(--bd-box);
+				border-radius: var(--bdrs-lv-4);
+			}
+			.box #login form input::-webkit-input-placeholder {
+				color: var(--color-placeholder);
+			}
+			.box #login form input::-moz-placeholder {
+				color: var(--color-placeholder);
+			}
+			.box #login form input:-ms-input-placeholder {
+				color: var(--color-placeholder);
+			}
+			.box #login form input::-ms-input-placeholder {
+				color: var(--color-placeholder);
+			}
+			.box #login form input::placeholder {
+				color: var(--color-placeholder);
+			}
+			.box #login form input:focus {
+				border-color: var(--color-placeholder);
+			}
+			.box #login form button {
+				width: 100px;
+				padding: 12px;
+				--hs: var(--hue-saturation-purple);
+				color: hsl(var(--hs), 90%);
+				background: hsl(var(--hs), 55%);
+				border: 1px solid hsl(var(--hs), 45%);
+				border-radius: var(--bdrs-lv-4);
+			}
+			.box #login form button:hover {
+				border-color: hsl(var(--hs), 35%);
+			}
+			.box #login form button:active {
+				color: hsl(var(--hs), 95%);
+				background: hsl(var(--hs), 45%);
+				border-color: hsl(var(--hs), 35%);
+			}
 			.box .sidebar {
 				-ms-flex-negative: 0;
 				    flex-shrink: 0;
@@ -505,6 +574,13 @@
 	</head>
 	<body>
 		<div class="box">
+			<div id="login">
+				<form action="">
+					<input type="text" id="username" placeholder="username" required>
+					<input type="password" id="password" placeholder="password" required>
+					<button type="submit">Login</button>
+				</form>
+			</div>
 			<div class="sidebar">
 				<label class="label-importfile">
 					<input type="file" id="importGerber" accept=".gbr,.pho,.ger,.art,.drl,.txt,text/*" multiple hidden="hidden">
@@ -625,8 +701,21 @@
 		<script type="text/javascript">
 			console.clear();
 			console.log("Create: 17/09/2026. By HiepDz");
-			console.log("Update: 23/09/2026. By HiepDz");
-			console.log("Vesion 2.0");
+			console.log("Update: 28/11/2026. By HiepDz");
+			////////////////////////////////////////////////////////////////////////////////////////////////////
+			// Login
+			document.querySelector("#login form").addEventListener("submit", function(e) {
+				e.preventDefault();
+				const user = document.getElementById("username").value.toLowerCase().trim();
+				const pass = document.getElementById("password").value.toLowerCase().trim();
+				const encoder = `${user}:${pass}`;
+				if (encoder === window.atob("aGllcDpucGk=")) {
+					// btoa | atob
+					document.getElementById("login").style.display = "none";
+				} else {
+					alert("Sai username hoặc password!");
+				}
+			});
 			const UNITS = {
 				mm: {
 					scale: 1.0,

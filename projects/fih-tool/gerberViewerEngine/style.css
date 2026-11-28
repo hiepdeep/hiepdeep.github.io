@@ -15,6 +15,60 @@ body {
 	width: 100vw;
 	height: 100vh;
 	position: relative;
+	#login {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100vw;
+		height: 100vh;
+		z-index: 99999999;
+		display: grid;
+		place-items: center;
+		background: hsla(var(--hue-saturation-gray), 10%, 30%);
+		backdrop-filter: blur(2px);
+		form {
+			padding: 24px;
+			background: white;
+			border-radius: 12px;
+			display: grid;
+			grid-template-columns: repeat(1, 1fr);
+			justify-items: center;
+			grid-gap: 12px;
+			input {
+				width: 300px;
+				padding: 12px 12px;
+				font-family: "Consolas", "Courier New", monospace;
+				font-size: var(--fz-lv-4);
+				color: var(--color-lv-2);
+				background: var(--bg-box);
+				border: 1px solid var(--bd-box);
+				border-radius: var(--bdrs-lv-4);
+				&::placeholder {
+					color: var(--color-placeholder);
+				}
+				&:focus {
+					border-color: var(--color-placeholder);
+				}
+			}
+			button {
+				width: 100px;
+				padding: 12px;
+				--hs: var(--hue-saturation-purple);
+				color: hsl(var(--hs), 90%);
+				background: hsl(var(--hs), 55%);
+				border: 1px solid hsl(var(--hs), 45%);
+				border-radius: var(--bdrs-lv-4);
+				&:hover {
+					border-color: hsl(var(--hs), 35%);
+				}
+				&:active {
+					color: hsl(var(--hs), 95%);
+					background: hsl(var(--hs), 45%);
+					border-color: hsl(var(--hs), 35%);
+				}
+			}
+		}
+	}
 	.sidebar {
 		flex-shrink: 0;
 		width: 300px;
