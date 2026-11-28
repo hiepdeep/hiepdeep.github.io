@@ -74,9 +74,9 @@
 				background: hsl(var(--hue-saturation-gray), 50%);
 				border-radius: 2px calc(var(--bdrs-lv-4) - 1px) calc(var(--bdrs-lv-4) - 1px) 2px;
 				cursor: pointer;
-				&:hover {
-					background: hsl(var(--hue-saturation-gray), 40%);
-				}
+			}
+			::-webkit-scrollbar-thumb:hover {
+				background: hsl(var(--hue-saturation-gray), 40%);
 			}
 			* {
 				margin: 0;
@@ -112,7 +112,7 @@
 				height: 100vh;
 				position: relative;
 			}
-			#login {
+			.box #login {
 				position: fixed;
 				top: 0;
 				left: 0;
@@ -122,22 +122,23 @@
 				display: -ms-grid;
 				display: grid;
 				place-items: center;
-				background: rgba(0, 0, 0, 0.5);
+				background: hsla(var(--hue-saturation-gray), 10%, 30%);
+				display: none;
 			}
-			#login form {
-				padding: 12px;
+			.box #login form {
+				padding: 24px;
 				background: white;
 				border-radius: 12px;
 				display: -ms-grid;
 				display: grid;
 				-ms-grid-columns: 1fr;
 				grid-template-columns: repeat(1, 1fr);
+				justify-items: center;
 				grid-gap: 12px;
 			}
-			#login form input {
-				width: 200px;
-				height: 30px;
-				padding: 0 6px;
+			.box #login form input {
+				width: 300px;
+				padding: 12px 12px;
 				font-family: "Consolas", "Courier New", monospace;
 				font-size: var(--fz-lv-4);
 				color: var(--color-lv-2);
@@ -145,25 +146,26 @@
 				border: 1px solid var(--bd-box);
 				border-radius: var(--bdrs-lv-4);
 			}
-			#login form input::-webkit-input-placeholder {
+			.box #login form input::-webkit-input-placeholder {
 				color: var(--color-placeholder);
 			}
-			#login form input::-moz-placeholder {
+			.box #login form input::-moz-placeholder {
 				color: var(--color-placeholder);
 			}
-			#login form input:-ms-input-placeholder {
+			.box #login form input:-ms-input-placeholder {
 				color: var(--color-placeholder);
 			}
-			#login form input::-ms-input-placeholder {
+			.box #login form input::-ms-input-placeholder {
 				color: var(--color-placeholder);
 			}
-			#login form input::placeholder {
+			.box #login form input::placeholder {
 				color: var(--color-placeholder);
 			}
-			#login form input:focus {
+			.box #login form input:focus {
 				border-color: var(--color-placeholder);
 			}
-			#login form button {
+			.box #login form button {
+				width: 100px;
 				padding: 12px;
 				--hs: var(--hue-saturation-purple);
 				color: hsl(var(--hs), 90%);
@@ -171,10 +173,10 @@
 				border: 1px solid hsl(var(--hs), 45%);
 				border-radius: var(--bdrs-lv-4);
 			}
-			#login form button:hover {
+			.box #login form button:hover {
 				border-color: hsl(var(--hs), 35%);
 			}
-			#login form button:active {
+			.box #login form button:active {
 				color: hsl(var(--hs), 95%);
 				background: hsl(var(--hs), 45%);
 				border-color: hsl(var(--hs), 35%);
@@ -216,18 +218,6 @@
 					-ms-flex: 1;
 						flex: 1;
 				--hs: var(--hue-saturation-blue);
-				color: hsl(var(--hs), 95%);
-				background: hsl(var(--hs), 60%);
-				border: 1px solid hsl(var(--hs), 50%);
-			}
-			.box .toolbar button#btnGenerator:hover {
-				border-color: hsl(var(--hs), 40%);
-			}
-			.box .toolbar button#btnGenerator:active,
-			.box .toolbar button#btnGenerator.active {
-				color: hsl(var(--hs), 100%);
-				background: hsl(var(--hs), 50%);
-				border-color: hsl(var(--hs), 40%);
 			}
 			.box .main {
 				-webkit-box-flex: 1;
@@ -254,6 +244,8 @@
 				cursor: pointer;
 			}
 			.box .main .label-checkbox input[type=checkbox] {
+				-ms-flex-negative: 0;
+					flex-shrink: 0;
 				display: block;
 				-webkit-appearance: none;
 				width: 8px;
@@ -265,6 +257,9 @@
 			}
 			.box .main .label-checkbox .txt {
 				color: hsl(var(--hs), 45%);
+				width: -webkit-max-content;
+				width: -moz-max-content;
+				width: max-content;
 			}
 			.box .main .label-checkbox:hover {
 				border-color: hsl(var(--hs), 60%);
@@ -346,18 +341,18 @@
 				padding: 0px 12px;
 				cursor: pointer;
 				--hs: var(--hue-saturation-green);
-				color: hsl(var(--hs), 90%);
-				background: hsl(var(--hs), 55%);
-				border: 1px solid hsl(var(--hs), 45%);
+				color: hsl(var(--hs), 30%);
+				background: hsl(var(--hs), 70%);
+				border: 1px solid hsl(var(--hs), 60%);
 				border-radius: var(--bdrs-lv-4);
 			}
 			.box .main .data-import .label .label-importfile .txt:hover {
-				border-color: hsl(var(--hs), 35%);
+				border-color: hsl(var(--hs), 40%);
 			}
 			.box .main .data-import .label .label-importfile .txt:active {
 				color: hsl(var(--hs), 95%);
-				background: hsl(var(--hs), 45%);
-				border-color: hsl(var(--hs), 35%);
+				background: hsl(var(--hs), 60%);
+				border-color: hsl(var(--hs), 50%);
 			}
 			.box .main .data-import .table {
 				height: calc((100vh - 55px - 12px - 30px - 12px - 12px - 12px - 55px) / 2);
@@ -398,6 +393,7 @@
 				gap: 6px;
 			}
 			.box .main #dataGenerator .row-data.data-basic .control-customize .customize {
+				height: 100%;
 				display: -webkit-box;
 				display: -ms-flexbox;
 				display: flex;
@@ -419,9 +415,7 @@
 						flex: 1;
 			}
 			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 #btnTurn90 {
-				-webkit-box-flex: 1;
-					-ms-flex: 1;
-						flex: 1;
+				height: 30px;
 				padding: 0 12px;
 				--hs: var(--hue-saturation-yellow);
 				color: hsl(var(--hs), 90%);
@@ -486,6 +480,25 @@
 				background: hsl(var(--hs), 45%);
 				border-color: hsl(var(--hs), 35%);
 			}
+			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 #btnExport {
+				-webkit-box-flex: 1;
+					-ms-flex: 1;
+						flex: 1;
+				padding: 0 12px;
+				--hs: var(--hue-saturation-purple);
+				color: hsl(var(--hs), 90%);
+				background: hsl(var(--hs), 55%);
+				border: 1px solid hsl(var(--hs), 45%);
+				border-radius: var(--bdrs-lv-4);
+			}
+			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 #btnExport:hover {
+				border-color: hsl(var(--hs), 35%);
+			}
+			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 #btnExport:active {
+				color: hsl(var(--hs), 95%);
+				background: hsl(var(--hs), 45%);
+				border-color: hsl(var(--hs), 35%);
+			}
 			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-2 .btn-action {
 				display: -webkit-box;
 				display: -ms-flexbox;
@@ -496,6 +509,7 @@
 				--hs: var(--hue-saturation-brown);
 			}
 			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-2 .btn-action button {
+				width: 100%;
 				height: 30px;
 				padding: 0 12px;
 				--hs: var(--hue-saturation-gray);
@@ -514,7 +528,8 @@
 				border-color: hsl(var(--hs), 45%);
 			}
 			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-2 .myCanvas {
-				height: 240px;
+				width: 510px;
+				height: 100%;
 				border-radius: var(--bdrs-lv-4);
 				overflow: hidden;
 			}
@@ -523,25 +538,6 @@
 				width: 100%;
 				height: 100%;
 				background: hsl(var(--hue-saturation-green), 40%);
-			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize #btnExport {
-				-webkit-box-flex: 1;
-					-ms-flex: 1;
-						flex: 1;
-				padding: 0 12px;
-				--hs: var(--hue-saturation-purple);
-				color: hsl(var(--hs), 90%);
-				background: hsl(var(--hs), 55%);
-				border: 1px solid hsl(var(--hs), 45%);
-				border-radius: var(--bdrs-lv-4);
-			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize #btnExport:hover {
-				border-color: hsl(var(--hs), 35%);
-			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize #btnExport:active {
-				color: hsl(var(--hs), 95%);
-				background: hsl(var(--hs), 45%);
-				border-color: hsl(var(--hs), 35%);
 			}
 			.box .footer {
 				-ms-flex-negative: 0;
@@ -647,6 +643,7 @@
 										<input type="text" id="markY2" placeholder="Y2">
 										<button id="getMark2" title="Lấy toạ độ điểm Mark 2">Get FD2</button>
 									</div>
+									<button id="btnExport">Export</button>
 								</div>
 								<div class="col col-2">
 									<div class="btn-action">
@@ -663,7 +660,6 @@
 									</div>
 								</div>
 							</div>
-							<button id="btnExport">Export</button>
 						</div>
 					</div>
 					<div class="row-data data-result">
@@ -693,14 +689,16 @@
 		<script type="text/javascript">
 			console.clear();
 			console.log("Create: 14/09/2026. By HiepDz");
-			console.log("Update: 27/11/2026. By HiepDz");
+			console.log("Update: 28/11/2026. By HiepDz");
 			////////////////////////////////////////////////////////////////////////////////////////////////////
 			// Login
 			document.querySelector("#login form").addEventListener("submit", function(e) {
 				e.preventDefault();
-				const user = document.getElementById("username").value.trim();
-				const pass = document.getElementById("password").value;
-				if (user === "hiepdz" && pass === "npi") {
+				const user = document.getElementById("username").value.toLowerCase().trim();
+				const pass = document.getElementById("password").value.toLowerCase().trim();
+				const encoder = `${user}:${pass}`;
+				if (encoder === window.atob("aGllcDpucGk=")) {
+					// btoa | atob
 					document.getElementById("login").style.display = "none";
 				} else {
 					alert("Sai username hoặc password!");
