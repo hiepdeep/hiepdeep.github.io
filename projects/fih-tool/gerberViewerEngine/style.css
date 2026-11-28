@@ -28,7 +28,7 @@ body {
 		backdrop-filter: blur(2px);
 		form {
 			padding: 24px;
-			background: white;
+			background: hsl(var(--hue-saturation-gray), 20%);
 			border-radius: 12px;
 			display: grid;
 			grid-template-columns: repeat(1, 1fr);
@@ -39,32 +39,34 @@ body {
 				padding: 12px 12px;
 				font-family: "Consolas", "Courier New", monospace;
 				font-size: var(--fz-lv-4);
-				color: var(--color-lv-2);
-				background: var(--bg-box);
-				border: 1px solid var(--bd-box);
+				color: hsl(var(--hue-saturation-gray), 60%);
+				background: hsl(var(--hue-saturation-gray), 15%);
+				border: 1px solid hsl(var(--hue-saturation-gray), 25%);
 				border-radius: var(--bdrs-lv-4);
 				&::placeholder {
-					color: var(--color-placeholder);
+					color: hsl(var(--hue-saturation-gray), 40%);
 				}
 				&:focus {
-					border-color: var(--color-placeholder);
+					border-color: hsl(var(--hue-saturation-gray), 35%);
 				}
 			}
 			button {
 				width: 100px;
 				padding: 12px;
-				--hs: var(--hue-saturation-purple);
-				color: hsl(var(--hs), 90%);
-				background: hsl(var(--hs), 55%);
-				border: 1px solid hsl(var(--hs), 45%);
+				--hs: var(--hue-saturation-green);
+				color: hsl(var(--hs), 80%);
+				background: hsl(var(--hs), 30%);
+				border: 1px solid hsl(var(--hs), 40%);
 				border-radius: var(--bdrs-lv-4);
 				&:hover {
-					border-color: hsl(var(--hs), 35%);
+					color: hsl(var(--hs), 100%);
+					background: hsl(var(--hs), 40%);
+					border: 1px solid hsl(var(--hs), 40%);
 				}
 				&:active {
-					color: hsl(var(--hs), 95%);
-					background: hsl(var(--hs), 45%);
-					border-color: hsl(var(--hs), 35%);
+					color: hsl(var(--hs), 100%);
+					background: hsl(var(--hs), 50%);
+					border-color: hsl(var(--hs), 50%);
 				}
 			}
 		}
