@@ -29,6 +29,7 @@ body {
 	user-select: none;
 }
 
+
 .box {
 	display: flex;
 	flex-direction: column;
@@ -44,18 +45,18 @@ body {
 		z-index: 99999999;
 		display: grid;
 		place-items: center;
-		background: rgba(0, 0, 0, 0.5);
+		background: hsla(var(--hue-saturation-gray), 10%, 30%);
 		form {
-			padding: 12px;
+			padding: 24px;
 			background: white;
 			border-radius: 12px;
 			display: grid;
 			grid-template-columns: repeat(1, 1fr);
+			justify-items: center;
 			grid-gap: 12px;
 			input {
-				width: 200px;
-				height: 30px;
-				padding: 0 6px;
+				width: 300px;
+				padding: 12px 12px;
 				font-family: "Consolas", "Courier New", monospace;
 				font-size: var(--fz-lv-4);
 				color: var(--color-lv-2);
@@ -70,6 +71,7 @@ body {
 				}
 			}
 			button {
+				width: 100px;
 				padding: 12px;
 				--hs: var(--hue-saturation-purple);
 				color: hsl(var(--hs), 90%);
@@ -114,17 +116,6 @@ body {
 			&#btnGenerator {
 				flex: 1;
 				--hs: var(--hue-saturation-blue);
-				color: hsl(var(--hs), 95%);
-				background: hsl(var(--hs), 60%);
-				border: 1px solid hsl(var(--hs), 50%);
-				&:hover {
-					border-color: hsl(var(--hs), 40%);
-				}
-				&:active, &.active {
-					color: hsl(var(--hs), 100%);
-					background: hsl(var(--hs), 50%);
-					border-color: hsl(var(--hs), 40%);
-				}
 			}
 		}
 	}
@@ -143,6 +134,7 @@ body {
 			border-radius: var(--bdrs-lv-4);
 			cursor: pointer;
 			input[type="checkbox"] {
+				flex-shrink: 0;
 				display: block;
 				-webkit-appearance: none;
 				width: 8px;
@@ -154,6 +146,7 @@ body {
 			}
 			.txt {
 				color: hsl(var(--hs), 45%);
+				width: max-content;
 			}
 			&:hover {
 				border-color: hsl(var(--hs), 60%);
@@ -222,17 +215,17 @@ body {
 						padding: 0px 12px;
 						cursor: pointer;
 						--hs: var(--hue-saturation-green);
-						color: hsl(var(--hs), 90%);
-						background: hsl(var(--hs), 55%);
-						border: 1px solid hsl(var(--hs), 45%);
+						color: hsl(var(--hs), 30%);
+						background: hsl(var(--hs), 70%);
+						border: 1px solid hsl(var(--hs), 60%);
 						border-radius: var(--bdrs-lv-4);
 						&:hover {
-							border-color: hsl(var(--hs), 35%);
+							border-color: hsl(var(--hs), 40%);
 						}
 						&:active {
 							color: hsl(var(--hs), 95%);
-							background: hsl(var(--hs), 45%);
-							border-color: hsl(var(--hs), 35%);
+							background: hsl(var(--hs), 60%);
+							border-color: hsl(var(--hs), 50%);
 						}
 					}
 				}
@@ -264,6 +257,7 @@ body {
 						flex-direction: column;
 						gap: 6px;
 						.customize {
+							height: 100%;
 							display: flex;
 							gap: 6px;
 							.col {
@@ -273,7 +267,7 @@ body {
 								&.col-1 {
 									flex: 1;
 									#btnTurn90 {
-										flex: 1;
+										height: 30px;
 										padding: 0 12px;
 										--hs: var(--hue-saturation-yellow);
 										color: hsl(var(--hs), 90%);
@@ -323,6 +317,23 @@ body {
 											}
 										}
 									}
+									#btnExport {
+										flex: 1;
+										padding: 0 12px;
+										--hs: var(--hue-saturation-purple);
+										color: hsl(var(--hs), 90%);
+										background: hsl(var(--hs), 55%);
+										border: 1px solid hsl(var(--hs), 45%);
+										border-radius: var(--bdrs-lv-4);
+										&:hover {
+											border-color: hsl(var(--hs), 35%);
+										}
+										&:active {
+											color: hsl(var(--hs), 95%);
+											background: hsl(var(--hs), 45%);
+											border-color: hsl(var(--hs), 35%);
+										}
+									}
 								}
 								&.col-2 {
 									.btn-action {
@@ -332,6 +343,7 @@ body {
 											--hs: var(--hue-saturation-brown);
 										}
 										button {
+											width: 100%;
 											height: 30px;
 											padding: 0 12px;
 											--hs: var(--hue-saturation-gray);
@@ -350,7 +362,8 @@ body {
 										}
 									}
 									.myCanvas {
-										height: 240px;
+										width: 510px;
+										height: 100%;
 										border-radius: var(--bdrs-lv-4);
 										overflow: hidden;
 										canvas {
@@ -361,23 +374,6 @@ body {
 										}
 									}
 								}
-							}
-						}
-						#btnExport {
-							flex: 1;
-							padding: 0 12px;
-							--hs: var(--hue-saturation-purple);
-							color: hsl(var(--hs), 90%);
-							background: hsl(var(--hs), 55%);
-							border: 1px solid hsl(var(--hs), 45%);
-							border-radius: var(--bdrs-lv-4);
-							&:hover {
-								border-color: hsl(var(--hs), 35%);
-							}
-							&:active {
-								color: hsl(var(--hs), 95%);
-								background: hsl(var(--hs), 45%);
-								border-color: hsl(var(--hs), 35%);
 							}
 						}
 					}
