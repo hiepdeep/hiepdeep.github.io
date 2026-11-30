@@ -63,20 +63,20 @@
 				list-style-type: none;
 			}
 			::-webkit-scrollbar {
-				width: 6px;
-				height: 6px;
+				width: 5px;
+				height: 0px;
 			}
 			::-webkit-scrollbar-track {
 				background: hsl(var(--hue-saturation-gray), 90%);
-				border-radius: 2px calc(var(--bdrs-lv-4) - 1px) calc(var(--bdrs-lv-4) - 1px) 2px;
+				border-radius: 0 calc(var(--bdrs-lv-4) - 1px) calc(var(--bdrs-lv-4) - 1px) 0;
 			}
 			::-webkit-scrollbar-thumb {
-				background: hsl(var(--hue-saturation-gray), 50%);
-				border-radius: 2px calc(var(--bdrs-lv-4) - 1px) calc(var(--bdrs-lv-4) - 1px) 2px;
+				background: hsl(var(--hue-saturation-gray), 80%);
+				border-radius: 0 calc(var(--bdrs-lv-4) - 1px) calc(var(--bdrs-lv-4) - 1px) 0;
 				cursor: pointer;
 			}
 			::-webkit-scrollbar-thumb:hover {
-				background: hsl(var(--hue-saturation-gray), 40%);
+				background: hsl(var(--hue-saturation-gray), 60%);
 			}
 			* {
 				margin: 0;
@@ -138,7 +138,7 @@
 			}
 			.box #login form input {
 				width: 300px;
-				padding: 12px 12px;
+				padding: 12px;
 				font-family: "Consolas", "Courier New", monospace;
 				font-size: var(--fz-lv-4);
 				color: var(--color-lv-2);
@@ -165,21 +165,7 @@
 				border-color: var(--color-placeholder);
 			}
 			.box #login form button {
-				width: 100px;
-				padding: 12px;
-				--hs: var(--hue-saturation-purple);
-				color: hsl(var(--hs), 90%);
-				background: hsl(var(--hs), 55%);
-				border: 1px solid hsl(var(--hs), 45%);
-				border-radius: var(--bdrs-lv-4);
-			}
-			.box #login form button:hover {
-				border-color: hsl(var(--hs), 35%);
-			}
-			.box #login form button:active {
-				color: hsl(var(--hs), 95%);
-				background: hsl(var(--hs), 45%);
-				border-color: hsl(var(--hs), 35%);
+				display: none;
 			}
 			.box .toolbar {
 				-ms-flex-negative: 0;
@@ -196,18 +182,23 @@
 				border-bottom: 1px solid hsl(var(--hue-saturation-gray), 90%);
 			}
 			.box .toolbar button {
-				height: 30px;
+				height: 36px;
 				padding: 0 12px;
 				--hs: var(--hue-saturation-teal);
-				color: hsl(var(--hs), 50%);
-				background: hsl(var(--hs), 90%);
-				border: 1px solid hsl(var(--hs), 80%);
+				color: hsl(var(--hs), 40%);
+				background: hsl(var(--hs), 80%);
+				border: 1px solid hsl(var(--hs), 70%);
+				border-bottom-width: 5px;
 				border-radius: var(--bdrs-lv-4);
+				-webkit-transition: 0.1s;
+				transition: 0.1s;
 			}
 			.box .toolbar button:hover {
-				border-color: hsl(var(--hs), 65%);
+				border-color: hsl(var(--hs), 60%);
 			}
-			.box .toolbar button:active,
+			.box .toolbar button:active {
+				border-bottom-width: 1px;
+			}
 			.box .toolbar button.active {
 				color: hsl(var(--hs), 95%);
 				background: hsl(var(--hs), 60%);
@@ -229,7 +220,7 @@
 				padding: 12px;
 			}
 			.box .main .label-checkbox {
-				height: 30px;
+				height: 36px;
 				display: -webkit-box;
 				display: -ms-flexbox;
 				display: flex;
@@ -238,10 +229,19 @@
 						align-items: center;
 				gap: 12px;
 				padding: 0 12px;
-				background: hsl(var(--hs), 85%);
-				border: 1px solid hsl(var(--hs), 75%);
+				background: hsl(var(--hs), 80%);
+				border: 1px solid hsl(var(--hs), 70%);
+				border-bottom-width: 5px;
 				border-radius: var(--bdrs-lv-4);
+				-webkit-transition: 0.1s;
+				transition: 0.1s;
 				cursor: pointer;
+			}
+			.box .main .label-checkbox:hover {
+				border-color: hsl(var(--hs), 60%);
+			}
+			.box .main .label-checkbox:active {
+				border-bottom-width: 1px;
 			}
 			.box .main .label-checkbox input[type=checkbox] {
 				-ms-flex-negative: 0;
@@ -252,27 +252,24 @@
 				height: 8px;
 				position: relative;
 				overflow: hidden;
-				background: hsl(var(--hs), 45%);
+				background: hsl(var(--hs), 40%);
 				border-radius: var(--bdrs-lv-4);
 			}
-			.box .main .label-checkbox .txt {
-				color: hsl(var(--hs), 45%);
+			.box .main .label-checkbox .label-click {
+				color: hsl(var(--hs), 40%);
 				width: -webkit-max-content;
 				width: -moz-max-content;
 				width: max-content;
 			}
-			.box .main .label-checkbox:hover {
-				border-color: hsl(var(--hs), 60%);
-			}
 			.box .main .label-checkbox.is-checked {
-				background: hsl(var(--hs), 55%);
-				border-color: hsl(var(--hs), 45%);
+				background: hsl(var(--hs), 60%);
+				border-color: hsl(var(--hs), 50%);
 			}
 			.box .main .label-checkbox.is-checked input[type=checkbox] {
-				background: hsl(var(--hs), 90%);
+				background: hsl(var(--hs), 95%);
 			}
-			.box .main .label-checkbox.is-checked .txt {
-				color: hsl(var(--hs), 90%);
+			.box .main .label-checkbox.is-checked .label-click {
+				color: hsl(var(--hs), 95%);
 			}
 			.box .main .table {
 				width: 100%;
@@ -334,31 +331,31 @@
 					-ms-flex: 1;
 						flex: 1;
 			}
-			.box .main .data-import .label .label-importfile .txt {
-				display: block;
-				line-height: 28px;
-				text-align: center;
-				padding: 0px 12px;
-				cursor: pointer;
+			.box .main .data-import .label .label-importfile .label-click {
+				width: 100%;
+				height: 36px;
+				padding: 0 12px;
 				--hs: var(--hue-saturation-green);
-				color: hsl(var(--hs), 30%);
-				background: hsl(var(--hs), 70%);
-				border: 1px solid hsl(var(--hs), 60%);
+				color: hsl(var(--hs), 40%);
+				background: hsl(var(--hs), 80%);
+				border: 1px solid hsl(var(--hs), 70%);
+				border-bottom-width: 5px;
 				border-radius: var(--bdrs-lv-4);
+				-webkit-transition: 0.1s;
+				transition: 0.1s;
 			}
-			.box .main .data-import .label .label-importfile .txt:hover {
-				border-color: hsl(var(--hs), 40%);
+			.box .main .data-import .label .label-importfile .label-click:hover {
+				border-color: hsl(var(--hs), 60%);
 			}
-			.box .main .data-import .label .label-importfile .txt:active {
-				color: hsl(var(--hs), 95%);
-				background: hsl(var(--hs), 60%);
-				border-color: hsl(var(--hs), 50%);
+			.box .main .data-import .label .label-importfile .label-click:active {
+				border-bottom-width: 1px;
 			}
-			.box .main .data-import .table {
-				height: calc((100vh - 55px - 12px - 30px - 12px - 12px - 12px - 55px) / 2);
+			.box .main .data-import #importBOMs,
+			.box .main .data-import #sameBOMs {
+				height: calc((100vh - 61px - 12px - 36px - 12px - 12px - 12px - 55px) / 2);
 			}
 			.box .main .data-import #importCADs {
-				height: calc(100vh - 55px - 12px - 30px - 12px - 12px - 55px);
+				height: calc(100vh - 61px - 12px - 36px - 12px - 12px - 55px);
 			}
 			.box .main #dataGenerator {
 				-webkit-box-flex: 1;
@@ -374,7 +371,7 @@
 				grid-gap: 12px;
 			}
 			.box .main #dataGenerator .row-data {
-				height: calc((100vh - 55px - 12px - 12px - 12px - 55px) / 2);
+				height: calc((100vh - 61px - 12px - 12px - 12px - 55px) / 2);
 				display: -webkit-box;
 				display: -ms-flexbox;
 				display: flex;
@@ -386,20 +383,9 @@
 				display: -webkit-box;
 				display: -ms-flexbox;
 				display: flex;
-				-webkit-box-orient: vertical;
-				-webkit-box-direction: normal;
-					-ms-flex-direction: column;
-						flex-direction: column;
 				gap: 6px;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize {
-				height: 100%;
-				display: -webkit-box;
-				display: -ms-flexbox;
-				display: flex;
-				gap: 6px;
-			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col {
 				display: -webkit-box;
 				display: -ms-flexbox;
 				display: flex;
@@ -409,31 +395,30 @@
 						flex-direction: column;
 				gap: 6px;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 {
-				-webkit-box-flex: 1;
-					-ms-flex: 1;
-						flex: 1;
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 {
+				width: 300px;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 #btnTurn90 {
-				height: 30px;
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 #btnTurn90 {
+				height: 36px;
 				padding: 0 12px;
 				--hs: var(--hue-saturation-yellow);
-				color: hsl(var(--hs), 90%);
-				background: hsl(var(--hs), 55%);
-				border: 1px solid hsl(var(--hs), 45%);
+				color: hsl(var(--hs), 40%);
+				background: hsl(var(--hs), 80%);
+				border: 1px solid hsl(var(--hs), 70%);
+				border-bottom-width: 5px;
 				border-radius: var(--bdrs-lv-4);
+				-webkit-transition: 0.1s;
+				transition: 0.1s;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 #btnTurn90:hover {
-				border-color: hsl(var(--hs), 35%);
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 #btnTurn90:hover {
+				border-color: hsl(var(--hs), 60%);
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 #btnTurn90:active {
-				color: hsl(var(--hs), 95%);
-				background: hsl(var(--hs), 45%);
-				border-color: hsl(var(--hs), 35%);
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 #btnTurn90:active {
+				border-bottom-width: 1px;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 input {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 input {
 				width: 100%;
-				height: 30px;
+				height: 36px;
 				padding: 0 6px;
 				--hs: var(--hue-saturation-gray);
 				color: hsl(var(--hs), 50%);
@@ -441,99 +426,106 @@
 				border: 1px solid hsl(var(--hs), 90%);
 				border-radius: var(--bdrs-lv-4);
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 input::-webkit-input-placeholder {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 input::-webkit-input-placeholder {
 				color: inherit;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 input::-moz-placeholder {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 input::-moz-placeholder {
 				color: inherit;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 input:-ms-input-placeholder {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 input:-ms-input-placeholder {
 				color: inherit;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 input::-ms-input-placeholder {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 input::-ms-input-placeholder {
 				color: inherit;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 input::placeholder {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 input::placeholder {
 				color: inherit;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 .get-mark {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 .get-mark {
 				display: -webkit-box;
 				display: -ms-flexbox;
 				display: flex;
 				gap: 6px;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 .get-mark button {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 .get-mark button {
 				-ms-flex-negative: 0;
 					flex-shrink: 0;
 				padding: 0 12px;
 				--hs: var(--hue-saturation-orange);
-				color: hsl(var(--hs), 90%);
-				background: hsl(var(--hs), 55%);
-				border: 1px solid hsl(var(--hs), 45%);
+				color: hsl(var(--hs), 40%);
+				background: hsl(var(--hs), 80%);
+				border: 1px solid hsl(var(--hs), 70%);
+				border-bottom-width: 5px;
 				border-radius: var(--bdrs-lv-4);
+				-webkit-transition: 0.1s;
+				transition: 0.1s;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 .get-mark button:hover {
-				border-color: hsl(var(--hs), 35%);
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 .get-mark button:hover {
+				border-color: hsl(var(--hs), 60%);
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 .get-mark button:active {
-				color: hsl(var(--hs), 95%);
-				background: hsl(var(--hs), 45%);
-				border-color: hsl(var(--hs), 35%);
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 .get-mark button:active {
+				border-bottom-width: 1px;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 #btnExport {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 #btnExport {
 				-webkit-box-flex: 1;
 					-ms-flex: 1;
 						flex: 1;
 				padding: 0 12px;
 				--hs: var(--hue-saturation-purple);
-				color: hsl(var(--hs), 90%);
-				background: hsl(var(--hs), 55%);
-				border: 1px solid hsl(var(--hs), 45%);
+				color: hsl(var(--hs), 40%);
+				background: hsl(var(--hs), 80%);
+				border: 1px solid hsl(var(--hs), 70%);
+				border-bottom-width: 5px;
 				border-radius: var(--bdrs-lv-4);
+				-webkit-transition: 0.1s;
+				transition: 0.1s;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 #btnExport:hover {
-				border-color: hsl(var(--hs), 35%);
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 #btnExport:hover {
+				border-color: hsl(var(--hs), 60%);
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-1 #btnExport:active {
-				color: hsl(var(--hs), 95%);
-				background: hsl(var(--hs), 45%);
-				border-color: hsl(var(--hs), 35%);
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-1 #btnExport:active {
+				border-bottom-width: 1px;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-2 .btn-action {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-2 .btn-action {
 				display: -webkit-box;
 				display: -ms-flexbox;
 				display: flex;
 				gap: 6px;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-2 .btn-action .label-checkbox {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-2 .btn-action .label-checkbox {
 				--hs: var(--hue-saturation-brown);
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-2 .btn-action button {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-2 .btn-action button {
 				width: 100%;
-				height: 30px;
+				height: 36px;
 				padding: 0 12px;
 				--hs: var(--hue-saturation-gray);
-				color: hsl(var(--hs), 45%);
-				background: hsl(var(--hs), 85%);
-				border: 1px solid hsl(var(--hs), 75%);
+				color: hsl(var(--hs), 40%);
+				background: hsl(var(--hs), 80%);
+				border: 1px solid hsl(var(--hs), 70%);
+				border-bottom-width: 5px;
 				border-radius: var(--bdrs-lv-4);
+				-webkit-transition: 0.1s;
+				transition: 0.1s;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-2 .btn-action button:hover {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-2 .btn-action button:hover {
 				border-color: hsl(var(--hs), 60%);
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-2 .btn-action button:active,
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-2 .btn-action button.active {
-				color: hsl(var(--hs), 90%);
-				background: hsl(var(--hs), 55%);
-				border-color: hsl(var(--hs), 45%);
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-2 .btn-action button:active {
+				border-bottom-width: 1px;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-2 .myCanvas {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-2 .btn-action button.active {
+				color: hsl(var(--hs), 95%);
+				background: hsl(var(--hs), 60%);
+				border-color: hsl(var(--hs), 50%);
+			}
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-2 .myCanvas {
 				width: 510px;
 				height: 100%;
 				border-radius: var(--bdrs-lv-4);
 				overflow: hidden;
 			}
-			.box .main #dataGenerator .row-data.data-basic .control-customize .customize .col.col-2 .myCanvas canvas {
+			.box .main #dataGenerator .row-data.data-basic .control-customize .col.col-2 .myCanvas canvas {
 				display: block;
 				width: 100%;
 				height: 100%;
@@ -604,9 +596,9 @@
 			<div class="main">
 				<div class="data-import active">
 					<div class="label">
-						<label class="label-importfile">
-							<input type="file" id="newBoms" accept="text/*" data-title="Drag and drop a file" hidden="hidden">
-							<span class="txt">Mở file BOMs</span>
+						<label class="label-importfile" for="newBoms">
+							<input type="file" id="newBoms" accept=".txt" data-title="Drag and drop a file" hidden="hidden">
+							<button class="label-click" onclick="document.getElementById('newBoms').click()">Mở file BOMs</button>
 						</label>
 					</div>
 					<div class="table" id="importBOMs"></div>
@@ -616,11 +608,11 @@
 					<div class="label">
 						<label class="label-checkbox">
 							<input type="checkbox" id="telitFormat">
-							<span class="txt">Telit Format</span>
+							<span class="label-click">Telit Format</span>
 						</label>
 						<label class="label-importfile">
-							<input type="file" id="newCads" accept="text/*" data-title="Drag and drop a file" hidden="hidden">
-							<span class="txt">Mở file CADs</span>
+							<input type="file" id="newCads" accept=".txt" data-title="Drag and drop a file" hidden="hidden">
+							<button class="label-click" onclick="document.getElementById('newCads').click()">Mở file CADs</button>
 						</label>
 					</div>
 					<div class="table" id="importCADs"></div>
@@ -629,35 +621,33 @@
 					<div class="row-data data-basic">
 						<div class="table" id="tableBasic"></div>
 						<div class="control-customize">
-							<div class="customize">
-								<div class="col col-1">
-									<button id="btnTurn90" title="Xoay cả bản mạch +90°">Rotation +90°</button>
-									<input type="text" id="nameSide" placeholder="Side">
-									<div class="get-mark">
-										<input type="text" id="markX1" placeholder="X1">
-										<input type="text" id="markY1" placeholder="Y1">
-										<button id="getMark1" title="Lấy toạ độ điểm Mark 1">Get FD1</button>
-									</div>
-									<div class="get-mark">
-										<input type="text" id="markX2" placeholder="X2">
-										<input type="text" id="markY2" placeholder="Y2">
-										<button id="getMark2" title="Lấy toạ độ điểm Mark 2">Get FD2</button>
-									</div>
-									<button id="btnExport">Export</button>
+							<div class="col col-1">
+								<button id="btnTurn90" title="Xoay cả bản mạch +90°">Rotation +90°</button>
+								<input type="text" id="nameSide" placeholder="Side">
+								<div class="get-mark">
+									<input type="text" id="markX1" placeholder="X1">
+									<input type="text" id="markY1" placeholder="Y1">
+									<button id="getMark1" title="Lấy toạ độ điểm Mark 1">Get FD1</button>
 								</div>
-								<div class="col col-2">
-									<div class="btn-action">
-										<label class="label-checkbox">
-											<input type="checkbox" id="selectMode">
-											<span class="txt">Select Mode</span>
-										</label>
-										<button id="clearSelect" title="Bỏ chọn tất cả">Clear select</button>
-										<button id="setBlock" title="Tạo Block cho vùng đang chọn">Set Block</button>
-										<button id="clearBlock" title="Xoá Block cho vùng đang chọn">Clear Block</button>
-									</div>
-									<div class="myCanvas">
-										<canvas id="myCanvas"></canvas>
-									</div>
+								<div class="get-mark">
+									<input type="text" id="markX2" placeholder="X2">
+									<input type="text" id="markY2" placeholder="Y2">
+									<button id="getMark2" title="Lấy toạ độ điểm Mark 2">Get FD2</button>
+								</div>
+								<button id="btnExport">Export</button>
+							</div>
+							<div class="col col-2">
+								<div class="btn-action">
+									<label class="label-checkbox">
+										<input type="checkbox" id="selectMode">
+										<span class="label-click">Select Mode</span>
+									</label>
+									<button id="clearSelect" title="Bỏ chọn tất cả">Clear select</button>
+									<button id="setBlock" title="Tạo Block cho vùng đang chọn">Set Block</button>
+									<button id="clearBlock" title="Xoá Block cho vùng đang chọn">Clear Block</button>
+								</div>
+								<div class="myCanvas">
+									<canvas id="myCanvas"></canvas>
 								</div>
 							</div>
 						</div>
@@ -689,7 +679,7 @@
 		<script type="text/javascript">
 			console.clear();
 			console.log("Create: 14/09/2026. By HiepDz");
-			console.log("Update: 28/11/2026. By HiepDz");
+			console.log("Update: 30/11/2026. By HiepDz");
 			////////////////////////////////////////////////////////////////////////////////////////////////////
 			// Login
 			document.querySelector("#login form").addEventListener("submit", function(e) {
@@ -756,19 +746,19 @@
 				});
 			});
 			////////////////////////////////////////////////////////////////////////////////////////////////////
-			// checkbox
+			// Checkbox
 			(function () {
-				const labels = document.querySelectorAll('.label-checkbox');
+				const labels = document.querySelectorAll(".label-checkbox");
 				function syncLabel(label) {
-					const checkbox = label.querySelector('input[type="checkbox"]');
+					const checkbox = label.querySelector("input[type='checkbox']");
 					if (!checkbox) return;
-					label.classList.toggle('is-checked', checkbox.checked);
+					label.classList.toggle("is-checked", checkbox.checked);
 				}
 				labels.forEach(function (label) {
-					const checkbox = label.querySelector('input[type="checkbox"]');
+					const checkbox = label.querySelector("input[type='checkbox']");
 					if (!checkbox) return;
 					syncLabel(label);
-					checkbox.addEventListener('change', function () {
+					checkbox.addEventListener("change", function () {
 						syncLabel(label);
 					});
 				});

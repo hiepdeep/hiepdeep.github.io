@@ -1,6 +1,6 @@
 console.clear();
 console.log("Create: 14/09/2026. By HiepDz");
-console.log("Update: 28/11/2026. By HiepDz");
+console.log("Update: 30/11/2026. By HiepDz");
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 // Login
 document.querySelector("#login form").addEventListener("submit", function(e) {
@@ -67,19 +67,19 @@ Array.from(btnImport).forEach((btn, i) => {
 	});
 });
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-// checkbox
+// Checkbox
 (function () {
-	const labels = document.querySelectorAll('.label-checkbox');
+	const labels = document.querySelectorAll(".label-checkbox");
 	function syncLabel(label) {
-		const checkbox = label.querySelector('input[type="checkbox"]');
+		const checkbox = label.querySelector("input[type='checkbox']");
 		if (!checkbox) return;
-		label.classList.toggle('is-checked', checkbox.checked);
+		label.classList.toggle("is-checked", checkbox.checked);
 	}
 	labels.forEach(function (label) {
-		const checkbox = label.querySelector('input[type="checkbox"]');
+		const checkbox = label.querySelector("input[type='checkbox']");
 		if (!checkbox) return;
 		syncLabel(label);
-		checkbox.addEventListener('change', function () {
+		checkbox.addEventListener("change", function () {
 			syncLabel(label);
 		});
 	});

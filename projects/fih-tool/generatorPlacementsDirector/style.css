@@ -1,17 +1,17 @@
 ::-webkit-scrollbar {
-	width: 6px;
-	height: 6px;
+	width: 5px;
+	height: 0px;
 }
 ::-webkit-scrollbar-track {
 	background: hsl(var(--hue-saturation-gray), 90%);
-	border-radius: 2px calc(var(--bdrs-lv-4) - 1px) calc(var(--bdrs-lv-4) - 1px) 2px;
+	border-radius: 0 calc(var(--bdrs-lv-4) - 1px) calc(var(--bdrs-lv-4) - 1px) 0;
 }
 ::-webkit-scrollbar-thumb {
-	background: hsl(var(--hue-saturation-gray), 50%);
-	border-radius: 2px calc(var(--bdrs-lv-4) - 1px) calc(var(--bdrs-lv-4) - 1px) 2px;
+	background: hsl(var(--hue-saturation-gray), 80%);
+	border-radius: 0 calc(var(--bdrs-lv-4) - 1px) calc(var(--bdrs-lv-4) - 1px) 0;
 	cursor: pointer;
 	&:hover {
-		background: hsl(var(--hue-saturation-gray), 40%);
+		background: hsl(var(--hue-saturation-gray), 60%);
 	}
 }
 
@@ -57,7 +57,7 @@ body {
 			grid-gap: 12px;
 			input {
 				width: 300px;
-				padding: 12px 12px;
+				padding: 12px;
 				font-family: "Consolas", "Courier New", monospace;
 				font-size: var(--fz-lv-4);
 				color: var(--color-lv-2);
@@ -72,21 +72,7 @@ body {
 				}
 			}
 			button {
-				width: 100px;
-				padding: 12px;
-				--hs: var(--hue-saturation-purple);
-				color: hsl(var(--hs), 90%);
-				background: hsl(var(--hs), 55%);
-				border: 1px solid hsl(var(--hs), 45%);
-				border-radius: var(--bdrs-lv-4);
-				&:hover {
-					border-color: hsl(var(--hs), 35%);
-				}
-				&:active {
-					color: hsl(var(--hs), 95%);
-					background: hsl(var(--hs), 45%);
-					border-color: hsl(var(--hs), 35%);
-				}
+				display: none;
 			}
 		}
 	}
@@ -99,17 +85,22 @@ body {
 		background: hsl(var(--hue-saturation-gray), 100%);
 		border-bottom: 1px solid hsl(var(--hue-saturation-gray), 90%);
 		button {
-			height: 30px;
+			height: 36px;
 			padding: 0 12px;
 			--hs: var(--hue-saturation-teal);
-			color: hsl(var(--hs), 50%);
-			background: hsl(var(--hs), 90%);
-			border: 1px solid hsl(var(--hs), 80%);
+			color: hsl(var(--hs), 40%);
+			background: hsl(var(--hs), 80%);
+			border: 1px solid hsl(var(--hs), 70%);
+			border-bottom-width: 5px;
 			border-radius: var(--bdrs-lv-4);
+			transition: 0.1s;
 			&:hover {
-				border-color: hsl(var(--hs), 65%);
+				border-color: hsl(var(--hs), 60%);
 			}
-			&:active, &.active {
+			&:active {
+				border-bottom-width: 1px;
+			}
+			&.active {
 				color: hsl(var(--hs), 95%);
 				background: hsl(var(--hs), 60%);
 				border-color: hsl(var(--hs), 50%);
@@ -125,15 +116,23 @@ body {
 		display: flex;
 		padding: 12px;
 		.label-checkbox {
-			height: 30px;
+			height: 36px;
 			display: flex;
 			align-items: center;
 			gap: 12px;
 			padding: 0 12px;
-			background: hsl(var(--hs), 85%);
-			border: 1px solid hsl(var(--hs), 75%);
+			background: hsl(var(--hs), 80%);
+			border: 1px solid hsl(var(--hs), 70%);
+			border-bottom-width: 5px;
 			border-radius: var(--bdrs-lv-4);
+			transition: 0.1s;
 			cursor: pointer;
+			&:hover {
+				border-color: hsl(var(--hs), 60%);
+			}
+			&:active {
+				border-bottom-width: 1px;
+			}
 			input[type="checkbox"] {
 				flex-shrink: 0;
 				display: block;
@@ -142,24 +141,21 @@ body {
 				height: 8px;
 				position: relative;
 				overflow: hidden;
-				background: hsl(var(--hs), 45%);
+				background: hsl(var(--hs), 40%);
 				border-radius: var(--bdrs-lv-4);
 			}
-			.txt {
-				color: hsl(var(--hs), 45%);
+			.label-click {
+				color: hsl(var(--hs), 40%);
 				width: max-content;
 			}
-			&:hover {
-				border-color: hsl(var(--hs), 60%);
-			}
 			&.is-checked {
-				background: hsl(var(--hs), 55%);
-				border-color: hsl(var(--hs), 45%);
+				background: hsl(var(--hs), 60%);
+				border-color: hsl(var(--hs), 50%);
 				input[type="checkbox"] {
-					background: hsl(var(--hs), 90%);
+					background: hsl(var(--hs), 95%);
 				}
-				.txt {
-					color: hsl(var(--hs), 90%);
+				.label-click {
+					color: hsl(var(--hs), 95%);
 				}
 			}
 		}
@@ -209,35 +205,32 @@ body {
 				}
 				.label-importfile {
 					flex: 1;
-					.txt {
-						display: block;
-						line-height: 28px;
-						text-align: center;
-						padding: 0px 12px;
-						cursor: pointer;
+					.label-click {
+						width: 100%;
+						height: 36px;
+						padding: 0 12px;
 						--hs: var(--hue-saturation-green);
-						color: hsl(var(--hs), 30%);
-						background: hsl(var(--hs), 70%);
-						border: 1px solid hsl(var(--hs), 60%);
+						color: hsl(var(--hs), 40%);
+						background: hsl(var(--hs), 80%);
+						border: 1px solid hsl(var(--hs), 70%);
+						border-bottom-width: 5px;
 						border-radius: var(--bdrs-lv-4);
+						transition: 0.1s;
 						&:hover {
-							border-color: hsl(var(--hs), 40%);
+							border-color: hsl(var(--hs), 60%);
 						}
 						&:active {
-							color: hsl(var(--hs), 95%);
-							background: hsl(var(--hs), 60%);
-							border-color: hsl(var(--hs), 50%);
+							border-bottom-width: 1px;
 						}
 					}
 				}
 			}
-			.table {
-				height: calc((100vh - 55px - 12px - 30px - 12px - 12px - 12px - 55px) / 2);
+			#importBOMs, #sameBOMs {
+				height: calc((100vh - 61px - 12px - 36px - 12px - 12px - 12px - 55px) / 2);
 			}
 			#importCADs {
-				height: calc(100vh - 55px - 12px - 30px - 12px - 12px - 55px);
+				height: calc(100vh - 61px - 12px - 36px - 12px - 12px - 55px);
 			}
-
 		}
 		#dataGenerator {
 			flex: 1;
@@ -248,131 +241,130 @@ body {
 				grid-gap: 12px;
 			}
 			.row-data {
-				height: calc((100vh - 55px - 12px - 12px - 12px - 55px) / 2);
+				height: calc((100vh - 61px - 12px - 12px - 12px - 55px) / 2);
 				display: flex;
 				gap: 12px;
 				&.data-basic {
 					.control-customize {
 						flex-shrink: 0;
 						display: flex;
-						flex-direction: column;
 						gap: 6px;
-						.customize {
-							height: 100%;
+						.col {
 							display: flex;
+							flex-direction: column;
 							gap: 6px;
-							.col {
-								display: flex;
-								flex-direction: column;
-								gap: 6px;
-								&.col-1 {
-									flex: 1;
-									#btnTurn90 {
-										height: 30px;
+							&.col-1 {
+								width: 300px;
+								#btnTurn90 {
+									height: 36px;
+									padding: 0 12px;
+									--hs: var(--hue-saturation-yellow);
+									color: hsl(var(--hs), 40%);
+									background: hsl(var(--hs), 80%);
+									border: 1px solid hsl(var(--hs), 70%);
+									border-bottom-width: 5px;
+									border-radius: var(--bdrs-lv-4);
+									transition: 0.1s;
+									&:hover {
+										border-color: hsl(var(--hs), 60%);
+									}
+									&:active {
+										border-bottom-width: 1px;
+									}
+								}
+								input {
+									width: 100%;
+									height: 36px;
+									padding: 0 6px;
+									--hs: var(--hue-saturation-gray);
+									color: hsl(var(--hs), 50%);
+									background: hsl(var(--hs), 100%);
+									border: 1px solid hsl(var(--hs), 90%);
+									border-radius: var(--bdrs-lv-4);
+									&::placeholder {
+										color: inherit;
+									}
+								}
+								.get-mark {
+									display: flex;
+									gap: 6px;
+									button {
+										flex-shrink: 0;
 										padding: 0 12px;
-										--hs: var(--hue-saturation-yellow);
-										color: hsl(var(--hs), 90%);
-										background: hsl(var(--hs), 55%);
-										border: 1px solid hsl(var(--hs), 45%);
+										--hs: var(--hue-saturation-orange);
+										color: hsl(var(--hs), 40%);
+										background: hsl(var(--hs), 80%);
+										border: 1px solid hsl(var(--hs), 70%);
+										border-bottom-width: 5px;
 										border-radius: var(--bdrs-lv-4);
+										transition: 0.1s;
 										&:hover {
-											border-color: hsl(var(--hs), 35%);
+											border-color: hsl(var(--hs), 60%);
 										}
 										&:active {
-											color: hsl(var(--hs), 95%);
-											background: hsl(var(--hs), 45%);
-											border-color: hsl(var(--hs), 35%);
-										}
-									}
-									input {
-										width: 100%;
-										height: 30px;
-										padding: 0 6px;
-										--hs: var(--hue-saturation-gray);
-										color: hsl(var(--hs), 50%);
-										background: hsl(var(--hs), 100%);
-										border: 1px solid hsl(var(--hs), 90%);
-										border-radius: var(--bdrs-lv-4);
-										&::placeholder {
-											color: inherit;
-										}
-									}
-									.get-mark {
-										display: flex;
-										gap: 6px;
-										button {
-											flex-shrink: 0;
-											padding: 0 12px;
-											--hs: var(--hue-saturation-orange);
-											color: hsl(var(--hs), 90%);
-											background: hsl(var(--hs), 55%);
-											border: 1px solid hsl(var(--hs), 45%);
-											border-radius: var(--bdrs-lv-4);
-											&:hover {
-												border-color: hsl(var(--hs), 35%);
-											}
-											&:active {
-												color: hsl(var(--hs), 95%);
-												background: hsl(var(--hs), 45%);
-												border-color: hsl(var(--hs), 35%);
-											}
-										}
-									}
-									#btnExport {
-										flex: 1;
-										padding: 0 12px;
-										--hs: var(--hue-saturation-purple);
-										color: hsl(var(--hs), 90%);
-										background: hsl(var(--hs), 55%);
-										border: 1px solid hsl(var(--hs), 45%);
-										border-radius: var(--bdrs-lv-4);
-										&:hover {
-											border-color: hsl(var(--hs), 35%);
-										}
-										&:active {
-											color: hsl(var(--hs), 95%);
-											background: hsl(var(--hs), 45%);
-											border-color: hsl(var(--hs), 35%);
+											border-bottom-width: 1px;
 										}
 									}
 								}
-								&.col-2 {
-									.btn-action {
-										display: flex;
-										gap: 6px;
-										.label-checkbox {
-											--hs: var(--hue-saturation-brown);
+								#btnExport {
+									flex: 1;
+									padding: 0 12px;
+									--hs: var(--hue-saturation-purple);
+									color: hsl(var(--hs), 40%);
+									background: hsl(var(--hs), 80%);
+									border: 1px solid hsl(var(--hs), 70%);
+									border-bottom-width: 5px;
+									border-radius: var(--bdrs-lv-4);
+									transition: 0.1s;
+									&:hover {
+										border-color: hsl(var(--hs), 60%);
+									}
+									&:active {
+										border-bottom-width: 1px;
+									}
+								}
+							}
+							&.col-2 {
+								.btn-action {
+									display: flex;
+									gap: 6px;
+									.label-checkbox {
+										--hs: var(--hue-saturation-brown);
+									}
+									button {
+										width: 100%;
+										height: 36px;
+										padding: 0 12px;
+										--hs: var(--hue-saturation-gray);
+										color: hsl(var(--hs), 40%);
+										background: hsl(var(--hs), 80%);
+										border: 1px solid hsl(var(--hs), 70%);
+										border-bottom-width: 5px;
+										border-radius: var(--bdrs-lv-4);
+										transition: 0.1s;
+										&:hover {
+											border-color: hsl(var(--hs), 60%);
 										}
-										button {
-											width: 100%;
-											height: 30px;
-											padding: 0 12px;
-											--hs: var(--hue-saturation-gray);
-											color: hsl(var(--hs), 45%);
-											background: hsl(var(--hs), 85%);
-											border: 1px solid hsl(var(--hs), 75%);
-											border-radius: var(--bdrs-lv-4);
-											&:hover {
-												border-color: hsl(var(--hs), 60%);
-											}
-											&:active, &.active {
-												color: hsl(var(--hs), 90%);
-												background: hsl(var(--hs), 55%);
-												border-color: hsl(var(--hs), 45%);
-											}
+										&:active {
+											border-bottom-width: 1px;
+										}
+										&.active {
+											color: hsl(var(--hs), 95%);
+											background: hsl(var(--hs), 60%);
+											border-color: hsl(var(--hs), 50%);
 										}
 									}
-									.myCanvas {
-										width: 510px;
+								}
+								.myCanvas {
+									width: 510px;
+									height: 100%;
+									border-radius: var(--bdrs-lv-4);
+									overflow: hidden;
+									canvas {
+										display: block;
+										width: 100%;
 										height: 100%;
-										border-radius: var(--bdrs-lv-4);
-										overflow: hidden;
-										canvas {
-											display: block;
-											width: 100%;
-											height: 100%;
-											background: hsl(var(--hue-saturation-green), 40%);
-										}
+										background: hsl(var(--hue-saturation-green), 40%);
 									}
 								}
 							}
