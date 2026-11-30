@@ -1,6 +1,6 @@
 console.clear();
 console.log("Create: 14/09/2026. By HiepDz");
-console.log("Update: 30/11/2026. By HiepDz");
+console.log("Update: 01/12/2026. By HiepDz");
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 // Login
 document.querySelector("#login form").addEventListener("submit", function(e) {

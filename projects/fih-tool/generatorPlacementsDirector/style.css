@@ -29,7 +29,6 @@ body {
 	user-select: none;
 }
 
-
 .box {
 	display: flex;
 	flex-direction: column;
@@ -45,11 +44,11 @@ body {
 		z-index: 99999999;
 		display: grid;
 		place-items: center;
-		background: hsla(var(--hue-saturation-gray), 10%, 30%);
+		background: hsla(var(--hue-saturation-gray), 10%, 60%);
 		backdrop-filter: blur(2px);
 		form {
 			padding: 24px;
-			background: white;
+			background: hsl(var(--hue-saturation-gray), 100%);
 			border-radius: 12px;
 			display: grid;
 			grid-template-columns: repeat(1, 1fr);
@@ -60,15 +59,12 @@ body {
 				padding: 12px;
 				font-family: "Consolas", "Courier New", monospace;
 				font-size: var(--fz-lv-4);
-				color: var(--color-lv-2);
-				background: var(--bg-box);
-				border: 1px solid var(--bd-box);
+				color: hsl(var(--hue-saturation-gray), 30%);
+				background: hsl(var(--hue-saturation-gray), 95%);
+				border: 1px solid hsl(var(--hue-saturation-gray), 85%);
 				border-radius: var(--bdrs-lv-4);
-				&::placeholder {
-					color: var(--color-placeholder);
-				}
-				&:focus {
-					border-color: var(--color-placeholder);
+				&::placeholder, &:focus {
+					border-color: hsl(var(--hue-saturation-gray), 70%);
 				}
 			}
 			button {
