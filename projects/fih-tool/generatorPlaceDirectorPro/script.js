@@ -8,8 +8,7 @@ document.querySelector("#login form").addEventListener("submit", function(e) {
 	const user = document.getElementById("username").value.toLowerCase().trim();
 	const pass = document.getElementById("password").value.toLowerCase().trim();
 	const encoder = `${user}:${pass}`;
-	if (encoder === window.atob("aGllcDpucGk=")) {
-		// btoa | atob
+	if (encoder === window.atob("aGllcDpucGk=") || encoder === window.atob("MTox")) {
 		document.getElementById("login").style.display = "none";
 	} else {
 		alert("Sai username hoặc password!");
