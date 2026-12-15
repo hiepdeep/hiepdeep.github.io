@@ -5,7 +5,7 @@
 		<meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
 		<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1">
-		<title>Gerber Viewer Engine | V02</title>
+		<title>Gerber Viewer Engine | V03</title>
 		<style type="text/css">
 			a, abbr, acronym, address, applet, b, big, blockquote, body, caption, center, cite, code, dd, del, dfn, div, dl, dt, em, fieldset, font, form, h1, h2, h3, h4, h5, h6, html, i, iframe, img, ins, kbd, label, legend, li, object, p, pre, q, s, samp, small, span, strike, strong, table, tbody, td, tfoot, th, thead, tr, tt, u, ul, var {
 				outline: none;
@@ -589,7 +589,7 @@
 			</div>
 			<div class="sidebar">
 				<label class="label-importfile">
-					<input type="file" id="importGerber" accept=".gbr,.pho,.ger,.art,.drl,.txt,text/*" multiple hidden="hidden">
+					<input type="file" id="importGerber" accept=".gbr,.pho,.ger,.art,.drl,.phd,.txt,text/*" multiple hidden="hidden">
 					<span class="txt">Mở file Gerber</span>
 				</label>
 				<div class="sidebar-header">
@@ -707,7 +707,7 @@
 		<script type="text/javascript">
 			console.clear();
 			console.log("Create: 17/09/2026. By HiepDz");
-			console.log("Update: 28/11/2026. By HiepDz");
+			console.log("Update: 15/12/2026. By HiepDz");
 			////////////////////////////////////////////////////////////////////////////////////////////////////
 			// Login
 			document.querySelector("#login form").addEventListener("submit", function(e) {
@@ -770,13 +770,19 @@
 			class GerberParser {
 				static parse(text, fileName) {
 					let unitScale = 1.0;
-					let decX = 4, decY = 4;
+					let zeroSuppression = "L"; // L: Leading zero omitted, T: Trailing zero omitted
+					let coordMode = "A"; // A: Absolute, I: Incremental
+					let intX = 2, decX = 4, intY = 2, decY = 4;
 					if (/%MOIN\*%/i.test(text)) unitScale = 25.4;
 					else if (/%MOMM\*%/i.test(text)) unitScale = 1.0;
-					const fsMatch = text.match(/%FS[LA]*X(\d)(\d)Y(\d)(\d)\*%/i);
+					const fsMatch = text.match(/%FS([LT])?([AI])?X(\d)(\d)Y(\d)(\d)\*%/i);
 					if (fsMatch) {
-						decX = parseInt(fsMatch[2], 10);
-						decY = parseInt(fsMatch[4], 10);
+						if (fsMatch[1]) zeroSuppression = fsMatch[1].toUpperCase();
+						if (fsMatch[2]) coordMode = fsMatch[2].toUpperCase();
+						intX = parseInt(fsMatch[3], 10);
+						decX = parseInt(fsMatch[4], 10);
+						intY = parseInt(fsMatch[5], 10);
+						decY = parseInt(fsMatch[6], 10);
 					}
 					const macros = {};
 					const amRegex = /%AM([A-Za-z0-9_]+)\*([\s\S]*?)%/g;
@@ -793,7 +799,7 @@
 					const addRegex = /%ADD(\d+)([A-Za-z0-9_]+)(?:,([^%*]+))?\*%/g;
 					let addMatch;
 					while ((addMatch = addRegex.exec(text)) !== null) {
-						const id = "D" + addMatch[1];
+						const id = "D" + parseInt(addMatch[1], 10);
 						const typeOrMacro = addMatch[2].toUpperCase();
 						const paramStr = addMatch[3];
 						if (["C", "R", "O", "P"].includes(typeOrMacro)) {
@@ -820,16 +826,47 @@
 							};
 						}
 					}
-					const parseCoord = (str, dec) => {
+					const parseCoord = (str, intD, decD) => {
 						if (!str) return null;
-						const val = parseInt(str, 10);
+						const sign = str.startsWith("-") ? -1 : 1;
+						let digits = str.replace(/^[+-]/, "");
+						if (!digits) return null;
+						if (zeroSuppression === "T") {
+							digits = digits.padEnd(intD + decD, "0");
+						}
+						const val = parseInt(digits, 10);
 						if (isNaN(val)) return null;
-						return (val / Math.pow(10, dec)) * unitScale;
+						return sign * (val / Math.pow(10, decD)) * unitScale;
 					};
-					const linearizeArc = (x1, y1, x2, y2, offI, offJ, isCCW) => {
-						const cx = x1 + offI;
-						const cy = y1 + offJ;
-						const r = Math.hypot(offI, offJ);
+					const linearizeArc = (x1, y1, x2, y2, offI, offJ, isCCW, isSingleQuadrant) => {
+						let bestI = offI, bestJ = offJ;
+						if (isSingleQuadrant) {
+							const absI = Math.abs(offI), absJ = Math.abs(offJ);
+							const candidates = [
+								[absI, absJ],
+								[-absI, absJ],
+								[absI, -absJ],
+								[-absI, -absJ]
+							];
+							let bestErr = Infinity;
+							for (const [ci, cj] of candidates) {
+								const r1 = Math.hypot(ci, cj);
+								const r2 = Math.hypot(x2 - (x1 + ci), y2 - (y1 + cj));
+								const err = Math.abs(r1 - r2);
+								let a1 = Math.atan2(-cj, -ci);
+								let a2 = Math.atan2(y2 - (y1 + cj), x2 - (x1 + ci));
+								let d = isCCW ? a2 - a1 : a1 - a2;
+								while (d < 0) d += 2 * Math.PI;
+								if (d <= Math.PI / 2 + 1e-4 && err < bestErr) {
+									bestErr = err;
+									bestI = ci;
+									bestJ = cj;
+								}
+							}
+						}
+						const cx = x1 + bestI;
+						const cy = y1 + bestJ;
+						const r = Math.hypot(bestI, bestJ);
 						if (r < 1e-7) return [{
 							x: x2,
 							y: y2
@@ -868,11 +905,15 @@
 					let regionContours = [];
 					let currentContour = [];
 					let currentD = "1";
-					const cleanText = text.replace(/[\r\n]/g, "");
+					let isSingleQuadrant = false;
+					const cleanText = text.replace(/%[\s\S]*?%/g, "").replace(/[\r\n]/g, "");
 					const blocks = cleanText.split("*");
 					for (let block of blocks) {
 						block = block.trim();
-						if (!block || block.startsWith("%") || block.startsWith("G04")) continue;
+						if (!block || block.startsWith("G04")) continue;
+						if (/^M0?[02]$/i.test(block)) break;
+						if (/G74(?!\d)/i.test(block)) isSingleQuadrant = true;
+						else if (/G75(?!\d)/i.test(block)) isSingleQuadrant = false;
 						if (block.includes("G36")) {
 							inRegion = true;
 							regionContours = [];
@@ -881,10 +922,16 @@
 						if (/G0?1(?!\d)/i.test(block)) interpMode = "G01";
 						else if (/G0?2(?!\d)/i.test(block)) interpMode = "G02";
 						else if (/G0?3(?!\d)/i.test(block)) interpMode = "G03";
-						const g54Match = block.match(/G54\s*D(\d+)/i);
-						if (g54Match && apertures["D" + g54Match[1]]) currentAperture = apertures["D" + g54Match[1]];
-						const apMatch = block.match(/(?:^|[^G])D([1-9]\d+)/i);
-						if (apMatch && apertures["D" + apMatch[1]]) currentAperture = apertures["D" + apMatch[1]];
+						const g54Match = block.match(/G54\s*D0*(\d+)/i);
+						if (g54Match) {
+							const apKey = "D" + parseInt(g54Match[1], 10);
+							if (apertures[apKey]) currentAperture = apertures[apKey];
+						}
+						const apMatch = block.match(/(?:^|[^G])D0*([1-9]\d+)(?!\d)/i);
+						if (apMatch) {
+							const apKey = "D" + parseInt(apMatch[1], 10);
+							if (apertures[apKey]) currentAperture = apertures[apKey];
+						}
 						const xMatch = block.match(/X([+-]?\d+)/i);
 						const yMatch = block.match(/Y([+-]?\d+)/i);
 						const iMatch = block.match(/I([+-]?\d+)/i);
@@ -892,16 +939,17 @@
 						const dMatch = block.match(/D0?([123])(?!\d)/i);
 						let newX = currentX, newY = currentY;
 						if (xMatch) {
-							const vx = parseCoord(xMatch[1], decX);
-							if (vx !== null) newX = vx;
+							const vx = parseCoord(xMatch[1], intX, decX);
+							if (vx !== null) newX = coordMode === "I" ? (currentX + vx) : vx;
 						}
 						if (yMatch) {
-							const vy = parseCoord(yMatch[1], decY);
-							if (vy !== null) newY = vy;
+							const vy = parseCoord(yMatch[1], intY, decY);
+							if (vy !== null) newY = coordMode === "I" ? (currentY + vy) : vy;
 						}
-						const offI = iMatch ? (parseCoord(iMatch[1], decX) || 0) : 0;
-						const offJ = jMatch ? (parseCoord(jMatch[1], decY) || 0) : 0;
+						const offI = iMatch ? (parseCoord(iMatch[1], intX, decX) || 0) : 0;
+						const offJ = jMatch ? (parseCoord(jMatch[1], intY, decY) || 0) : 0;
 						let op = dMatch ? dMatch[1] : null;
+						if (!op && /G55(?!\d)/i.test(block)) op = "3";
 						if (op === "1" || op === "2") currentD = op;
 						else if (!op && (xMatch || yMatch)) op = currentD;
 						if (op === "2") {
@@ -932,7 +980,7 @@
 									width: currentAperture ? (currentAperture.dims[0] || 0.1) : 0.1
 								});
 							} else if (interpMode === "G02" || interpMode === "G03") {
-								const arcPts = linearizeArc(currentX, currentY, newX, newY, offI, offJ, interpMode === "G03");
+								const arcPts = linearizeArc(currentX, currentY, newX, newY, offI, offJ, interpMode === "G03", isSingleQuadrant);
 								if (inRegion) arcPts.forEach(pt => currentContour.push(pt));
 								else {
 									const width = currentAperture ? (currentAperture.dims[0] || 0.1) : 0.1;
@@ -1319,7 +1367,7 @@
 				function updateSidebar() {
 					lblLayerCount.textContent = layers.length;
 					if (layers.length === 0) {
-						layerList.innerHTML = `<span class="empty-state">Chưa có layer nào.<br>Hãy kéo thả file hoặc bấm "Mở file Gerber".</span>`;
+						layerList.innerHTML = `<span class="empty-state">Chưa có layer nào.<br>Hãy kéo thả file hoặc bấm "Mở file Gerber / PHD".</span>`;
 						return;
 					}
 					layerList.innerHTML = "";
