@@ -5,7 +5,7 @@
 		<meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
 		<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1">
-		<title>Gerber Viewer Engine | V03</title>
+		<title>Gerber Viewer Engine Pro</title>
 		<link rel="stylesheet" href="https://hiepdeep.github.io/library/style/style.css">
 		<link rel="stylesheet" href="style.css">
 	</head>
@@ -20,36 +20,50 @@
 			</div>
 			<div class="sidebar">
 				<label class="label-importfile">
-					<input type="file" id="importGerber" accept=".gbr,.pho,.ger,.art,.drl,.phd,.txt,text/*" multiple hidden="hidden">
-					<span class="txt">Mở file Gerber</span>
+					<input type="file" id="importGerber" accept=".gbr,.pho,.ger,.art,.drl,.txt,text/*" multiple hidden="hidden">
+					<span class="txt">Open file Gerber</span>
 				</label>
 				<div class="sidebar-header">
-					<h2>Danh sách Layers</h2>
+					<h2>Layers</h2>
 					<span id="lblLayerCount">0</span>
 				</div>
-				<div class="layer-list" id="layerList">
-					<span class="empty-state">Chưa có layer nào.<br>Hãy kéo thả file hoặc bấm "Mở file Gerber".</span>
+				<div class="datalist" id="layerList">
+					<span class="empty-state">Drag and drop a file or click "Open file Gerber".</span>
+				</div>
+				<div class="display-carrier">
+					<div class="input-gr">
+						<input type="text" placeholder="X (mm)" id="carrierX">
+						<input type="text" placeholder="Y (mm)" id="carrierY">
+					</div>
+					<button id="displayCarrier" class="not-allowed">Carrier</button>
+				</div>
+				<div class="move-gerber">
+					<div class="input-gr">
+						<input type="text" placeholder="X (mm)" id="moveGerberX">
+						<input type="text" placeholder="Y (mm)" id="moveGerberY">
+					</div>
+					<button id="moveGerber" class="not-allowed">Move Gerber</button>
 				</div>
 				<div class="sidebar-settings">
 					<label class="label-checkbox">
 						<input type="checkbox" id="displayGrid">
-						<span class="txt">Hiển thị Lưới (Grid)</span>
+						<span class="txt">Show grid</span>
 					</label>
 					<label class="label-checkbox">
 						<input type="checkbox" id="displayOrigin" checked="">
-						<span class="txt">Hiển thị Trục Gốc (0,0)</span>
+						<span class="txt">Show origin axes (0,0)</span>
 					</label>
 					<label class="label-checkbox">
 						<input type="checkbox" id="displayPads" checked="">
-						<span class="txt">Hiển thị Pads (Chân LK)</span>
+						<span class="txt">Show pads</span>
 					</label>
 					<label class="label-checkbox">
 						<input type="checkbox" id="displayTracks" checked="">
-						<span class="txt">Hiển thị Tracks (Đường mạch)</span>
+						<span class="txt">Show tracks</span>
 					</label>
 					<label class="label-checkbox">
 						<input type="checkbox" id="displayRegions" checked="">
-						<span class="txt">Hiển thị Regions (Phủ đồng)</span>
+						<span class="txt">Show regions</span>
 					</label>
 				</div>
 			</div>
@@ -57,13 +71,15 @@
 				<div class="toolbar">
 					<button id="btnMove" class="active" title="Nhấn giữ chuột trái và di chuyển để xem bản vẽ">Move</button>
 					<span class="split">|</span>
-					<button id="btnSelectpoint" title="Nhấn chuột trái vào 1 điểm để lấy toạ độ">Chọn 1 điểm</button>
-					<button id="btnSelectarea" title="Nhấn giữ chuột trái bôi chọn 1 vùng để lấy toạ độ, kích thước">Chọn 1 vùng</button>
-					<button id="btnMeasure" title="Nhấn chuột trái vào điểm A và B để đo khoảng cách giữa 2 điểm">Đo khoảng cách</button>
+					<button id="btnSelectpoint" title="Nhấn chuột trái vào 1 điểm để lấy toạ độ">Select point</button>
+					<button id="btnSelectarea" title="Nhấn giữ chuột trái bôi chọn 1 vùng để lấy toạ độ, kích thước">Select area</button>
+					<button id="btnMeasure" title="Nhấn chuột trái vào điểm A và B để đo khoảng cách giữa 2 điểm">Measure</button>
 					<span class="split">|</span>
-					<button id="btnUnselect" class="not-allowed">Bỏ chọn</button>
+					<button id="btnUnselect" class="not-allowed">Unselect</button>
 					<span class="split">|</span>
-					<button id="btnMovetozero" class="not-allowed">Di chuyển vùng chọn về 0</button>
+					<button id="btnMovetozero" class="not-allowed">Move to zero</button>
+					<span class="split">|</span>
+					<button id="btnRotate">Rotate</button>
 					<span class="copyright">Created, maintained and evolved by <b>HiepDeep</b>.</span>
 				</div>
 				<div class="workspace">
@@ -131,6 +147,54 @@
 								<span data-value="0%">0%</span>
 							</div>
 						</div>
+					</div>
+				</div>
+			</div>
+			<div class="placements">
+				<label class="label-importfile">
+					<button id="openCad">Open file Place</button>
+				</label>
+				<div class="datalist" id="cadList">
+					<span class="empty-state">Null file CAD.</span>
+				</div>
+				<div class="select-points">
+					<label class="label-radio">
+						<input type="radio" name="select-point" id="selectPointGbr" value="gbr" checked>
+						<span class="txt">Select area gerber</span>
+					</label>
+					<div class="input-gr">
+						<input type="text" placeholder="0" id="pointGbrX" readonly>
+						<input type="text" placeholder="0" id="pointGbrY" readonly>
+					</div>
+					<label class="label-radio">
+						<input type="radio" name="select-point" id="selectPointCad" value="cad">
+						<span class="txt">Select 1 point cad</span>
+					</label>
+					<div class="input-gr">
+						<input type="text" placeholder="0" id="pointCadX" readonly>
+						<input type="text" placeholder="0" id="pointCadY" readonly>
+					</div>
+					<button id="moveCad" class="not-allowed">Alignment</button>
+					<div class="input-gr">
+						<input type="text" placeholder="0" id="alignX" readonly>
+						<input type="text" placeholder="0" id="alignY" readonly>
+					</div>
+					<button id="checkAxis" class="not-allowed">Check Axis</button>
+				</div>
+			</div>
+			<div id="formatCad">
+				<div class="table">
+					<div class="title">
+						<h3>Format CAD</h3>
+						<button id="confirmCad" class="not-allowed">Confirm</button>
+						<button id="closeBox">Close</button>
+					</div>
+					<label class="label-importCad" id="dropzoneCad">
+						<input type="file" id="importCad" accept=".csv,.txt" hidden="hidden">
+						<span class="txt">Drag and drop or select file CAD (".csv" or ".txt").</span>
+					</label>
+					<div class="table-wrap" id="tableCadWrap">
+						<table id="tableCad"></table>
 					</div>
 				</div>
 			</div>
