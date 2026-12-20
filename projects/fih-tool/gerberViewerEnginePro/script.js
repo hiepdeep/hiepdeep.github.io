@@ -1,6 +1,6 @@
 console.clear();
 console.log("Create: 17/09/2026. By HiepDz");
-console.log("Update: 19/12/2026. By HiepDz");
+console.log("Update: 20/12/2026. By HiepDz");
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 // Login
 document.querySelector("#login form").addEventListener("submit", function(e) {
@@ -66,7 +66,6 @@ let currentSelectedBounds = null;
 let isDragging = false;
 let dragStartX = 0, dragStartY = 0;
 let mouseWorld = { x: 0, y: 0 };
-
 // TRẠNG THÁI CAD & ALIGNMENT
 const CAD_FIELD_LABELS = {
 	ref: "Ref *",
@@ -87,7 +86,6 @@ let selectedGbrPoint = null; // { x, y }
 let selectedCadPoint = null; // { x, y, ref }
 let showAlignLine = false;
 let carrierRect = null; // { width, height } (mm), gốc tại (0, 0)
-
 // PARSER FILE CAD (.TXT / .CSV)
 function detectDelimiter(text) {
 	const sampleLines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim().length > 0).slice(0, 5);
@@ -104,7 +102,6 @@ function detectDelimiter(text) {
 	}
 	return bestDelim;
 }
-
 function parseDelimitedLine(line, delimiter) {
 	const result = [];
 	let current = "";
@@ -128,19 +125,16 @@ function parseDelimitedLine(line, delimiter) {
 	result.push(current.trim());
 	return result;
 }
-
 function parseDelimitedText(text) {
 	const clean = text.replace(/^\uFEFF/, "");
 	const delimiter = detectDelimiter(clean);
 	const lines = clean.split(/\r?\n/).filter(l => l.trim().length > 0);
 	return lines.map(line => parseDelimitedLine(line, delimiter));
 }
-
 function guessCadColumnMappings(headerRow, colCount) {
 	const mappings = new Array(colCount).fill("null");
 	const used = new Set();
 	if (!headerRow || headerRow.length === 0) return mappings;
-
 	for (let i = 0; i < colCount; i++) {
 		const h = (headerRow[i] || "").toLowerCase().trim().replace(/[\s._()-]+/g, "");
 		if (!used.has("ref") && /^(ref|refdes|designator|comp|component|partref)$/.test(h)) {
@@ -159,7 +153,6 @@ function guessCadColumnMappings(headerRow, colCount) {
 	}
 	return mappings;
 }
-
 function escapeHtml(str) {
 	return String(str ?? "")
 		.replace(/&/g, "&amp;")
@@ -167,7 +160,6 @@ function escapeHtml(str) {
 		.replace(/>/g, "&gt;")
 		.replace(/"/g, "&quot;");
 }
-
 // PARSER GERBER (RS-274X PARSER ENGINE)
 class GerberParser {
 	static parse(text, fileName) {
@@ -687,6 +679,8 @@ function clearAllSelections() {
 	const btnMovetozero = document.getElementById("btnMovetozero");
 	const btnRotate = document.getElementById("btnRotate");
 	if (btnMovetozero) btnMovetozero.classList.add("not-allowed");
+	const centerCarrierBtn = document.getElementById("centerCarrier");
+	if (centerCarrierBtn) centerCarrierBtn.classList.add("not-allowed");
 }
 // KẾT NỐI DOM VÀ QUẢN LÝ GIAO DIỆN
 document.addEventListener("DOMContentLoaded", () => {
@@ -722,7 +716,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	const measureX2 = document.getElementById("measureX2");
 	const measureY2 = document.getElementById("measureY2");
 	const measureW = document.getElementById("measureW");
-
 	// DOM CAD & Alignment
 	const importCadInput = document.getElementById("importCad");
 	const dropzoneCad = document.getElementById("dropzoneCad");
@@ -745,7 +738,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	const carrierX = document.getElementById("carrierX");
 	const carrierY = document.getElementById("carrierY");
 	const displayCarrierBtn = document.getElementById("displayCarrier");
-
+	const centerCarrierBtn = document.getElementById("centerCarrier");
 	function resizeCanvas() {
 		canvas.width = container.clientWidth;
 		canvas.height = container.clientHeight;
@@ -764,7 +757,6 @@ document.addEventListener("DOMContentLoaded", () => {
 			y: (canvas.height / 2 + panY - sy) / zoom
 		};
 	}
-
 	// =========================================================================
 	// IMPORT FILE CAD (.TXT / .CSV) VÀ HIỂN THỊ BẢNG #tableCad
 	// =========================================================================
@@ -788,27 +780,22 @@ document.addEventListener("DOMContentLoaded", () => {
 		};
 		reader.readAsText(file, "utf-8");
 	}
-
 	function renderCadTable(rows) {
 		const previewLimit = 50;
 		const sampleRows = rows.slice(0, previewLimit);
 		const colCount = sampleRows.reduce((max, r) => Math.max(max, r.length), 0);
 		if (colCount === 0) return;
-
 		cadColumnMappings = guessCadColumnMappings(rows[0], colCount);
 		const thead = document.createElement("thead");
 		const headerTr = document.createElement("tr");
-
 		for (let c = 0; c < colCount; c++) {
 			const th = document.createElement("th");
 			const currentVal = cadColumnMappings[c];
 			const selectList = document.createElement("div");
 			selectList.className = "option-select-list";
-
 			const selectBtn = document.createElement("div");
 			selectBtn.className = "option-select toggle-dropdown" + (currentVal !== "null" ? " is-mapped" : "");
 			selectBtn.textContent = CAD_FIELD_LABELS[currentVal] || "Null";
-
 			const optionsList = document.createElement("div");
 			optionsList.className = "option-list";
 			["ref", "posX", "posY", "posR", "null"].forEach(val => {
@@ -824,7 +811,6 @@ document.addEventListener("DOMContentLoaded", () => {
 				});
 				optionsList.appendChild(span);
 			});
-
 			selectBtn.addEventListener("click", (e) => {
 				e.stopPropagation();
 				document.querySelectorAll(".option-list").forEach(list => {
@@ -832,18 +818,15 @@ document.addEventListener("DOMContentLoaded", () => {
 				});
 				optionsList.classList.toggle("is-open");
 			});
-
 			selectList.appendChild(selectBtn);
 			selectList.appendChild(optionsList);
 			th.appendChild(selectList);
 			headerTr.appendChild(th);
 		}
 		thead.appendChild(headerTr);
-
 		const tbody = document.createElement("tbody");
 		const firstRowLooksLikeHeader = rows[0].some(cell => /[a-zA-Z]/.test(cell)) &&
 			rows[0].filter(cell => cell !== "" && !isNaN(Number(cell))).length < 2;
-
 		sampleRows.forEach((row, rIdx) => {
 			const tr = document.createElement("tr");
 			if (rIdx === 0 && firstRowLooksLikeHeader) {
@@ -856,7 +839,6 @@ document.addEventListener("DOMContentLoaded", () => {
 			}
 			tbody.appendChild(tr);
 		});
-
 		tableCad.innerHTML = "";
 		tableCad.appendChild(thead);
 		tableCad.appendChild(tbody);
@@ -866,14 +848,12 @@ document.addEventListener("DOMContentLoaded", () => {
 		dropzoneCad.querySelector(".txt").textContent = `${pendingCadFileName} (${rows.length} dòng) — Nhấn hoặc kéo thả để đổi file khác`;
 		confirmCadBtn.classList.remove("not-allowed");
 	}
-
 	importCadInput.addEventListener("change", (e) => {
 		if (e.target.files && e.target.files.length > 0) {
 			handleCadFile(e.target.files[0]);
 		}
 		importCadInput.value = "";
 	});
-
 	dropzoneCad.addEventListener("dragenter", (e) => {
 		e.preventDefault();
 		dropzoneCad.classList.add("is-dragover");
@@ -897,10 +877,8 @@ document.addEventListener("DOMContentLoaded", () => {
 			handleCadFile(e.dataTransfer.files[0]);
 		}
 	});
-
 	confirmCadBtn.addEventListener("click", () => {
 		if (confirmCadBtn.classList.contains("not-allowed") || rawCadRows.length === 0) return;
-
 		// Kiểm tra trùng cột ánh xạ
 		const seen = {};
 		const colIdx = { ref: -1, posX: -1, posY: -1, posR: -1 };
@@ -914,12 +892,10 @@ document.addEventListener("DOMContentLoaded", () => {
 			seen[field] = i;
 			colIdx[field] = i;
 		}
-
 		if (colIdx.ref === -1 || colIdx.posX === -1 || colIdx.posY === -1) {
 			alert("Vui lòng chọn đủ 3 cột bắt buộc: Ref *, Pos X *, Pos Y *!");
 			return;
 		}
-
 		const parsedPoints = [];
 		rawCadRows.forEach((row, idx) => {
 			const refVal = (row[colIdx.ref] || "").trim();
@@ -944,12 +920,10 @@ document.addEventListener("DOMContentLoaded", () => {
 				rot
 			});
 		});
-
 		if (parsedPoints.length === 0) {
 			alert("Không tìm thấy điểm toạ độ hợp lệ nào theo cấu hình cột đã chọn!");
 			return;
 		}
-
 		cadPoints = parsedPoints;
 		cadFileName = pendingCadFileName;
 		cadVisible = true;
@@ -959,18 +933,15 @@ document.addEventListener("DOMContentLoaded", () => {
 		document.getElementById("formatCad").classList.remove("is-open");
 		updateCadList();
 		updateAlignmentUI();
-
 		if (layers.length === 0) fitView();
 		else requestAnimationFrame(draw);
 	});
-
 	function updateCadList() {
 		if (cadPoints.length === 0) {
 			cadList.innerHTML = `<span class="empty-state">Null file CAD.</span>`;
 			return;
 		}
 		cadList.innerHTML = "";
-
 		const header = document.createElement("div");
 		header.className = "cad-layer-header";
 		header.innerHTML = `
@@ -1001,16 +972,13 @@ document.addEventListener("DOMContentLoaded", () => {
 			requestAnimationFrame(draw);
 		});
 		cadList.appendChild(header);
-
 		const searchInput = document.createElement("input");
 		searchInput.type = "text";
 		searchInput.className = "cad-search";
 		searchInput.placeholder = "Tìm Ref (VD: C201)...";
 		searchInput.value = cadSearchQuery;
-
 		const previewContainer = document.createElement("div");
 		previewContainer.className = "cad-points-preview";
-
 		function renderPointsPreview() {
 			const q = cadSearchQuery.trim().toLowerCase();
 			const filtered = q ? cadPoints.filter(p => p.ref.toLowerCase().includes(q)) : cadPoints;
@@ -1051,17 +1019,14 @@ document.addEventListener("DOMContentLoaded", () => {
 				previewContainer.appendChild(more);
 			}
 		}
-
 		searchInput.addEventListener("input", (e) => {
 			cadSearchQuery = e.target.value;
 			renderPointsPreview();
 		});
-
 		cadList.appendChild(searchInput);
 		cadList.appendChild(previewContainer);
 		renderPointsPreview();
 	}
-
 	function updateAlignmentUI() {
 		if (selectedGbrPoint) {
 			pointGbrX.value = formatUnitVal(selectedGbrPoint.x);
@@ -1070,7 +1035,6 @@ document.addEventListener("DOMContentLoaded", () => {
 			pointGbrX.value = "";
 			pointGbrY.value = "";
 		}
-
 		if (selectedCadPoint) {
 			pointCadX.value = formatUnitVal(selectedCadPoint.x);
 			pointCadY.value = formatUnitVal(selectedCadPoint.y);
@@ -1078,11 +1042,9 @@ document.addEventListener("DOMContentLoaded", () => {
 			pointCadX.value = "";
 			pointCadY.value = "";
 		}
-
 		const hasBoth = Boolean(selectedGbrPoint && selectedCadPoint);
 		checkAxisBtn.classList.toggle("not-allowed", !hasBoth);
 		moveCadBtn.classList.toggle("not-allowed", !(hasBoth && cadPoints.length > 0));
-
 		if (hasBoth && showAlignLine) {
 			const dx = selectedCadPoint.x - selectedGbrPoint.x;
 			const dy = selectedCadPoint.y - selectedGbrPoint.y;
@@ -1093,7 +1055,6 @@ document.addEventListener("DOMContentLoaded", () => {
 			alignY.value = "";
 		}
 	}
-
 	// Chuyển radio gbr -> tự động bật Select area; cad -> tự động bật Select point
 	selectPointRadios.forEach(radio => {
 		radio.addEventListener("change", () => {
@@ -1105,7 +1066,6 @@ document.addEventListener("DOMContentLoaded", () => {
 			}
 		});
 	});
-
 	// Nút #checkAxis: tính khoảng cách (cad - gerber)
 	checkAxisBtn.addEventListener("click", () => {
 		if (checkAxisBtn.classList.contains("not-allowed")) return;
@@ -1117,31 +1077,25 @@ document.addEventListener("DOMContentLoaded", () => {
 		alignY.value = formatUnitVal(dy);
 		requestAnimationFrame(draw);
 	});
-
 	// Nút #moveCad: dịch chuyển toàn bộ file CAD về toạ độ Gerber theo gốc (cad - gerber)
 	moveCadBtn.addEventListener("click", () => {
 		if (moveCadBtn.classList.contains("not-allowed")) return;
 		if (!selectedGbrPoint || !selectedCadPoint || cadPoints.length === 0) return;
-
 		const dx = selectedCadPoint.x - selectedGbrPoint.x;
 		const dy = selectedCadPoint.y - selectedGbrPoint.y;
-
 		cadPoints.forEach(pt => {
 			pt.x -= dx;
 			pt.y -= dy;
 		});
-
 		selectedCadPoint.x -= dx;
 		selectedCadPoint.y -= dy;
 		pinnedPoint = { x: selectedCadPoint.x, y: selectedCadPoint.y };
 		showAlignLine = true;
-
 		updateAlignmentUI();
 		updateCadList();
 		updateInfoUI();
 		requestAnimationFrame(draw);
 	});
-
 	// =========================================================================
 	// DỊCH CHUYỂN GERBER THEO ĐỘ DỜI X, Y (MM)
 	// =========================================================================
@@ -1151,7 +1105,6 @@ document.addEventListener("DOMContentLoaded", () => {
 		const val = Number(trimmed);
 		return Number.isFinite(val) ? val : NaN;
 	}
-
 	function updateMoveGerberState() {
 		if (!moveGerberBtn) return;
 		const dx = parseMoveOffset(moveGerberX.value);
@@ -1161,7 +1114,6 @@ document.addEventListener("DOMContentLoaded", () => {
 		const hasDelta = dx !== 0 || dy !== 0;
 		moveGerberBtn.classList.toggle("not-allowed", !(hasLayers && validNums && hasDelta));
 	}
-
 	function shiftGerberLayers(dx, dy) {
 		layers.forEach(l => {
 			l.items.forEach(it => {
@@ -1202,7 +1154,6 @@ document.addEventListener("DOMContentLoaded", () => {
 			selectedGbrPoint.y += dy;
 		}
 	}
-
 	if (moveGerberX && moveGerberY && moveGerberBtn) {
 		[moveGerberX, moveGerberY].forEach(inp => {
 			inp.addEventListener("input", updateMoveGerberState);
@@ -1228,22 +1179,32 @@ document.addEventListener("DOMContentLoaded", () => {
 			requestAnimationFrame(draw);
 		});
 	}
-
 	// =========================================================================
 	// HIỂN THỊ CARRIER (GIÁ ĐỠ BẢN MẠCH) TẠI GỐC (0, 0)
 	// =========================================================================
-	function updateCarrierBtnState() {
-		if (!displayCarrierBtn || !carrierX || !carrierY) return;
+	function getValidCarrierSize() {
+		if (!carrierX || !carrierY) return null;
 		const w = parseMoveOffset(carrierX.value);
 		const h = parseMoveOffset(carrierY.value);
-		const valid = !isNaN(w) && !isNaN(h) && w > 0 && h > 0;
-		displayCarrierBtn.classList.toggle("not-allowed", !valid);
+		if (!isNaN(w) && !isNaN(h) && w > 0 && h > 0) return { width: w, height: h };
+		return null;
+	}
+	function updateCenterCarrierState() {
+		if (!centerCarrierBtn) return;
+		const hasCarrier = Boolean(getValidCarrierSize());
+		const canCenter = hasCarrier && layers.length > 0 && Boolean(currentSelectedBounds);
+		centerCarrierBtn.classList.toggle("not-allowed", !canCenter);
+	}
+	function updateCarrierBtnState() {
+		if (!displayCarrierBtn || !carrierX || !carrierY) return;
+		const size = getValidCarrierSize();
+		displayCarrierBtn.classList.toggle("not-allowed", !size);
 		if (carrierX.value.trim() === "" && carrierY.value.trim() === "" && carrierRect) {
 			carrierRect = null;
 			requestAnimationFrame(draw);
 		}
+		updateCenterCarrierState();
 	}
-
 	if (carrierX && carrierY && displayCarrierBtn) {
 		[carrierX, carrierY].forEach(inp => {
 			inp.addEventListener("input", updateCarrierBtnState);
@@ -1267,7 +1228,26 @@ document.addEventListener("DOMContentLoaded", () => {
 			else requestAnimationFrame(draw);
 		});
 	}
-
+	if (centerCarrierBtn) {
+		centerCarrierBtn.addEventListener("click", () => {
+			if (centerCarrierBtn.classList.contains("not-allowed")) return;
+			const size = getValidCarrierSize();
+			if (!size) {
+				alert("Vui lòng nhập chiều dài X và chiều rộng Y lớn hơn 0 (mm)!");
+				return;
+			}
+			if (layers.length === 0 || !currentSelectedBounds) return;
+			carrierRect = { width: size.width, height: size.height };
+			const selCx = (currentSelectedBounds.minX + currentSelectedBounds.maxX) / 2;
+			const selCy = (currentSelectedBounds.minY + currentSelectedBounds.maxY) / 2;
+			const carrierCx = size.width / 2;
+			const carrierCy = size.height / 2;
+			shiftGerberLayers(carrierCx - selCx, carrierCy - selCy);
+			updateAlignmentUI();
+			updateInfoUI();
+			fitView();
+		});
+	}
 	// TẢI VÀ QUẢN LÝ LAYER GERBER
 	function loadFiles(files) {
 		const fileArray = Array.from(files);
@@ -1320,6 +1300,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	function updateSidebar() {
 		lblLayerCount.textContent = layers.length;
 		updateMoveGerberState();
+		updateCenterCarrierState();
 		if (layers.length === 0) {
 			layerList.innerHTML = `<span class="empty-state">Drag and drop a file or click "Open file Gerber".</span>`;
 			return;
@@ -1476,14 +1457,12 @@ document.addEventListener("DOMContentLoaded", () => {
 		if (selectedGbrPoint) updateAlignmentUI();
 		fitView();
 	});
-
 	// Xoay toàn bộ Gerber +90 độ (ngược chiều kim đồng hồ) quanh gốc (0, 0)
 	function rotatePoint90CCW(pt) {
 		const oldX = pt.x;
 		pt.x = -pt.y;
 		pt.y = oldX;
 	}
-
 	function rotateGerber90() {
 		if (layers.length === 0) return;
 		layers.forEach(l => {
@@ -1524,7 +1503,6 @@ document.addEventListener("DOMContentLoaded", () => {
 				}
 			});
 		});
-
 		if (currentSelectedBounds) {
 			const { minX, maxX, minY, maxY } = currentSelectedBounds;
 			currentSelectedBounds = {
@@ -1540,12 +1518,10 @@ document.addEventListener("DOMContentLoaded", () => {
 			if (calculatedCentroid) rotatePoint90CCW(calculatedCentroid);
 		}
 		if (selectedGbrPoint) rotatePoint90CCW(selectedGbrPoint);
-
 		updateAlignmentUI();
 		updateInfoUI();
 		requestAnimationFrame(draw);
 	}
-
 	if (btnRotate) {
 		btnRotate.addEventListener("click", () => {
 			if (btnRotate.classList.contains("not-allowed") || layers.length === 0) return;
@@ -1603,12 +1579,10 @@ document.addEventListener("DOMContentLoaded", () => {
 		ctx.lineWidth = 1.25;
 		ctx.font = "10px Consolas, monospace";
 		ctx.textBaseline = "bottom";
-
 		for (let i = 0; i < cadPoints.length; i++) {
 			const pt = cadPoints[i];
 			const s = worldToScreen(pt.x, pt.y);
 			if (s.x < -20 || s.x > canvas.width + 20 || s.y < -20 || s.y > canvas.height + 20) continue;
-
 			// Vẽ hình chữ thập & chấm tâm
 			ctx.beginPath();
 			ctx.moveTo(s.x - r, s.y);
@@ -1616,11 +1590,9 @@ document.addEventListener("DOMContentLoaded", () => {
 			ctx.moveTo(s.x, s.y - r);
 			ctx.lineTo(s.x, s.y + r);
 			ctx.stroke();
-
 			ctx.beginPath();
 			ctx.arc(s.x, s.y, 2, 0, Math.PI * 2);
 			ctx.fill();
-
 			if (showLabels) {
 				ctx.fillText(pt.ref, s.x + r + 2, s.y - 1);
 			}
@@ -1738,17 +1710,14 @@ document.addEventListener("DOMContentLoaded", () => {
 		const ry = Math.min(p0.y, p1.y);
 		const rw = Math.abs(p1.x - p0.x);
 		const rh = Math.abs(p1.y - p0.y);
-
 		ctx.save();
 		ctx.fillStyle = "rgba(210, 145, 75, 0.08)";
 		ctx.fillRect(rx, ry, rw, rh);
-
 		ctx.strokeStyle = "rgba(210, 145, 75, 0.9)";
 		ctx.lineWidth = 2;
 		ctx.setLineDash([8, 5]);
 		ctx.strokeRect(rx, ry, rw, rh);
 		ctx.setLineDash([]);
-
 		// Nhãn kích thước carrier & dấu gốc (0, 0)
 		ctx.font = "bold 11px Consolas, monospace";
 		ctx.fillStyle = "rgba(210, 145, 75, 0.95)";
@@ -1906,6 +1875,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			calculatedCentroid = null;
 			currentSelectedBounds = null;
 			btnMovetozero.classList.add("not-allowed");
+			updateCenterCarrierState();
 		}
 	});
 	canvas.addEventListener("mousemove", (e) => {
@@ -2022,6 +1992,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				y: tightMaxY
 			};
 			btnMovetozero.classList.remove("not-allowed");
+			updateCenterCarrierState();
 			// Gán tâm vùng chọn (giữa 2 chân linh kiện) làm điểm gốc Gerber
 			if (getSelectPointMode() === "gbr") {
 				const cx = (tightMinX + tightMaxX) / 2;
@@ -2032,6 +2003,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		} else {
 			currentSelectedBounds = null;
 			btnMovetozero.classList.add("not-allowed");
+			updateCenterCarrierState();
 			if (getSelectPointMode() === "gbr") {
 				selectedGbrPoint = null;
 				showAlignLine = false;
