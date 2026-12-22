@@ -235,6 +235,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			if (confirm(`Chấm công ngày ${d}/${month + 1}/${year} với tùy chọn đang chọn?`)) {
 				const data = calculateAttendanceData(year, month, d);
 				sendDataToFirebase(year, month, d, data);
+				document.forms["form"].reset();
 			}
 		}
 	});
